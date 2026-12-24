@@ -37,7 +37,7 @@ Retail-Project-Power-Bi-/
 │   └── SecurityUserFacility.csv
 │
 ├── Screenshots/
-│   └── ...                                        #   report page screenshots (Sales_Overview, etc.)
+│   └── ...                                        #   report page screenshots
 │
 ├── Documentation/
 │   ├── Data_Model.png
