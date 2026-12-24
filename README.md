@@ -4,9 +4,7 @@
 
 **A multi-hospital financial & operations dashboard built in Power BI**
 
-`10 report pages` · `596 DAX measures` · `6 dimensions + 6 fact tables` · `Star-schema data model`
-
-*Compiled with Power BI · Opened & edited in Power BI Desktop (PBIP project format)*
+`10 report pages` · `6 dimensions + 6 fact tables` · `Star-schema data model`
 
 </div>
 
@@ -18,7 +16,7 @@
 Retail-Project-Power-Bi-/
 │
 ├── PowerBI/
-│   ├── Healthcare sample project.pbip          # ← PBIP project manifest (open this in Power BI Desktop)
+│   ├── Healthcare sample project.pbip           # ← PBIP project manifest (open this in Power BI Desktop)
 │   ├── Healthcare sample project.Report/        #   report layout, visuals, themes, bookmarks
 │   ├── Healthcare sample project.SemanticModel/ #   data model, DAX measures, relationships, queries
 │   └── Healthcare_Analytics.pbix                #   compiled / publishable report
