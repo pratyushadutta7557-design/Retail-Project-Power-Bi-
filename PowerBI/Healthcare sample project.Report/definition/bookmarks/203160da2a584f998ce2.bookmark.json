@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset Patient Analytics",
+  "name": "203160da2a584f998ce2",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "3770afee04f322e0fc56",
+      "469da8c0d595e1c12ebd"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "9e0d3496d9919e32a92654da",
+    "sections": {
+      "9e0d3496d9919e32a92654da": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

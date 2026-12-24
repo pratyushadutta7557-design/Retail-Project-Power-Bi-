@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset Bed Capacity",
+  "name": "6a37a4f075d8a4f7c56d",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "b9331e07bb4980577275",
+      "80f2150500267bc8c0c1"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "314fbb121bdafda5f440117b",
+    "sections": {
+      "314fbb121bdafda5f440117b": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

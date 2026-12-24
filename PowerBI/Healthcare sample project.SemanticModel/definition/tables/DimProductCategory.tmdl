@@ -1,0 +1,40 @@
+table DimProductCategory
+	lineageTag: 56c88762-28f6-4393-b3e3-ffd55fd144c8
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9144c657-3f64-4abd-80a2-dc500b160bb1
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: 4b2085c6-22f6-4af0-a8c0-a86e7ec7abf3
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryGroup
+		dataType: string
+		lineageTag: 01fbc274-a086-4c88-9a60-61de3687da92
+		summarizeBy: none
+		sourceColumn: CategoryGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProductCategory = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\DimProductCategory.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ProductCategoryKey", Int64.Type}, {"ProductCategory", type text}, {"CategoryGroup", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

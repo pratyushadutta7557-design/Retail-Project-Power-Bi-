@@ -1,0 +1,10 @@
+GLAccountKey,GLAccountCode,GLAccountName,AccountType,PLGroup,VariableCostFlag
+1,4100,Inpatient patient service revenue,Revenue,Net patient revenue,False
+2,4200,ED patient service revenue,Revenue,Net patient revenue,False
+3,4300,Outpatient patient service revenue,Revenue,Net patient revenue,False
+4,4400,Other operating revenue,Revenue,Other operating revenue,False
+5,5100,Labor and benefits,Expense,Labor,True
+6,5200,Medical supplies and medications,Expense,Supplies,True
+7,5300,Other operating expenses,Expense,Other expenses,False
+8,5400,Depreciation and amortization,Expense,Depreciation,False
+9,9900,Synthetic posting reconciliation offset,Balance / clearing,Excluded from P&L,False

@@ -1,0 +1,486 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.40909946446232,
+            "y": 790.73749372357827
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "39348441-5178-4f32-9ae2-5ca7778307b9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1057.8089027342637,
+            "y": 842.68545532626661
+          },
+          "nodeIndex": "DimDepartment",
+          "nodeLineageTag": "7a962081-1454-4a13-b58c-06053bdd7aa1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 816.535702259738,
+            "y": 440.64966238033173
+          },
+          "nodeIndex": "DimFacility",
+          "nodeLineageTag": "df31b362-7fbd-447c-99b6-21c299d1af8a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1503.9157607194927,
+            "y": 1389.1090948340218
+          },
+          "nodeIndex": "DimGLAccount",
+          "nodeLineageTag": "86474f2a-c911-49a3-b6fe-eb5cf3ee628c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 360.47486037208284,
+            "y": -41.694347184058643
+          },
+          "nodeIndex": "DimPayer",
+          "nodeLineageTag": "87b8b7fa-ac06-4513-933e-5916d3a21f41",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 1309.6526539249176
+          },
+          "nodeIndex": "DimProductCategory",
+          "nodeLineageTag": "56c88762-28f6-4393-b3e3-ffd55fd144c8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1219.6869014199076,
+            "y": 1140.8438933261041
+          },
+          "nodeIndex": "FactFinanceDaily",
+          "nodeLineageTag": "1be4a9ab-dfb1-4db3-b777-ad16c1ed057e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1161.4412113073377,
+            "y": 492.56514431520736
+          },
+          "nodeIndex": "FactOperationsDaily",
+          "nodeLineageTag": "7ee6160f-e9cb-464b-8d1f-391c31a02d43",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 644.69704393552661,
+            "y": 90.504637019890424
+          },
+          "nodeIndex": "FactPatientDaily",
+          "nodeLineageTag": "82fe0fe6-4907-459b-b94c-dc1cd7ef8af3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 883.1496687588301,
+            "y": 1140.8624307378914
+          },
+          "nodeIndex": "FactQualityDaily",
+          "nodeLineageTag": "12097872-0f2d-454d-857c-1d8d96430a32",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.2309792922743,
+            "y": 501.8217170972548
+          },
+          "nodeIndex": "FactRevenueCycleDaily",
+          "nodeLineageTag": "c642c054-d4dd-4664-a7c1-621c54f86f81",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.22266647589345,
+            "y": 1000.8194592874961
+          },
+          "nodeIndex": "FactSupplyChainDaily",
+          "nodeLineageTag": "85149333-7959-4c8e-881a-1a2163a787f8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 928.91102648726678,
+            "y": -50
+          },
+          "nodeIndex": "SecurityUserFacility",
+          "nodeLineageTag": "49a4da69-bb72-4214-a9ef-698a160928a6",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1737.9157607194927,
+            "y": 731.55454741701089
+          },
+          "nodeIndex": "Measurs Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "IncomeBridge",
+          "nodeLineageTag": "6a37f950-d063-4ab8-914c-770244bbe186",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "IncomeStatement",
+          "nodeLineageTag": "2ae12f68-f2b4-4bc9-88d9-560015353a95",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {},
+          "nodeIndex": "LaborComponent",
+          "nodeLineageTag": "f0be0e69-a9f0-40c6-ad36-0b1c2e105252",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 34.771273498690952,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 32
+          },
+          "nodeIndex": "DimDepartment",
+          "nodeLineageTag": "7a962081-1454-4a13-b58c-06053bdd7aa1",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1196.979446545387,
+            "y": 770.34564313119859
+          },
+          "nodeIndex": "FactPatientDaily",
+          "nodeLineageTag": "82fe0fe6-4907-459b-b94c-dc1cd7ef8af3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 412.47292643253843,
+            "y": 631.95649068570219
+          },
+          "nodeIndex": "FactFinanceDaily",
+          "nodeLineageTag": "1be4a9ab-dfb1-4db3-b777-ad16c1ed057e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 678.62639569998123,
+            "y": 506.82463573160589
+          },
+          "nodeIndex": "FactOperationsDaily",
+          "nodeLineageTag": "7ee6160f-e9cb-464b-8d1f-391c31a02d43",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1370.8107371812739,
+            "y": 11.617641812461336
+          },
+          "nodeIndex": "FactQualityDaily",
+          "nodeLineageTag": "12097872-0f2d-454d-857c-1d8d96430a32",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 925.71209829265183,
+            "y": 0
+          },
+          "nodeIndex": "FactRevenueCycleDaily",
+          "nodeLineageTag": "c642c054-d4dd-4664-a7c1-621c54f86f81",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1417.9688018905579,
+            "y": 431.14430881892054
+          },
+          "nodeIndex": "FactSupplyChainDaily",
+          "nodeLineageTag": "85149333-7959-4c8e-881a-1a2163a787f8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout 1",
+      "zoomValue": 35.723911128792082,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 22.268889246447326
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 17.333332061767578,
+            "y": 104
+          },
+          "nodeIndex": "DimDepartment",
+          "nodeLineageTag": "7a962081-1454-4a13-b58c-06053bdd7aa1",
+          "size": {
+            "height": 384.70531528217282,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 452.5350242118617,
+            "y": 26.202650662545011
+          },
+          "nodeIndex": "DimFacility",
+          "nodeLineageTag": "df31b362-7fbd-447c-99b6-21c299d1af8a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 482.13102030387859,
+            "y": 378.53593747226887
+          },
+          "nodeIndex": "DimGLAccount",
+          "nodeLineageTag": "86474f2a-c911-49a3-b6fe-eb5cf3ee628c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 174.07896917829305,
+            "y": 0
+          },
+          "nodeIndex": "DimPayer",
+          "nodeLineageTag": "87b8b7fa-ac06-4513-933e-5916d3a21f41",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 877.24838769061023,
+            "y": 194.98810830631834
+          },
+          "nodeIndex": "DimProductCategory",
+          "nodeLineageTag": "56c88762-28f6-4393-b3e3-ffd55fd144c8",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 302.20448441348333,
+            "y": 694.12957945301491
+          },
+          "nodeIndex": "FactPatientDaily",
+          "nodeLineageTag": "82fe0fe6-4907-459b-b94c-dc1cd7ef8af3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 256.34696733017046,
+            "y": 697.7724571735248
+          },
+          "nodeIndex": "FactFinanceDaily",
+          "nodeLineageTag": "1be4a9ab-dfb1-4db3-b777-ad16c1ed057e",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout 2",
+      "zoomValue": 44.905697313103985,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 49.333332061767578
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0.33333206176757813,
+            "y": 53
+          },
+          "nodeIndex": "DimFacility",
+          "nodeLineageTag": "df31b362-7fbd-447c-99b6-21c299d1af8a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 369.33333206176758,
+            "y": 112
+          },
+          "nodeIndex": "FactPatientDaily",
+          "nodeLineageTag": "82fe0fe6-4907-459b-b94c-dc1cd7ef8af3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Layout 3",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Layout 3",
+  "defaultDiagram": "All tables"
+}

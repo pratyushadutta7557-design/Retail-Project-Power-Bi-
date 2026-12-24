@@ -1,0 +1,6 @@
+PayerKey,PayerName,PayerCategory
+1,Medicare,Medicare
+2,Commercial Insurance,Commercial
+3,Medicaid,Medicaid
+4,Other Payers,Other
+5,Self-pay / Uninsured,Self-pay

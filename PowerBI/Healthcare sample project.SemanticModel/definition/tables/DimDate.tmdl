@@ -1,0 +1,174 @@
+table DimDate
+	lineageTag: 39348441-5178-4f32-9ae2-5ca7778307b9
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 104df79b-585c-4b47-90f3-edec9477ac61
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 79094e8f-65c1-47a4-9f99-779c7176d457
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5f75a645-d398-4411-bfcd-3fd07f0ad015
+			defaultHierarchy: LocalDateTable_b6fee2d3-83f4-4881-a1c6-1d8666c26291.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: f1215152-1d5b-4493-a3a0-ffdf853e15c0
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: d86129dc-7465-496c-bb02-70923072b433
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bf0e508-d42d-4976-a620-d1fd7f8632ca
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 817e508e-fd88-40ed-8208-41b71661c7d6
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: FiscalPeriod
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: be245a3b-dabc-40f4-bc3b-24cf326343c5
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		variation Variation
+			isDefault
+			relationship: 07daccf8-2b8a-4252-817f-8b5e2c64bb43
+			defaultHierarchy: LocalDateTable_93e6e5ba-7662-4707-bf71-7d97eabb1f0f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ea8ff9a-a80b-4119-b4a4-0be9f4d958b7
+		summarizeBy: sum
+		sourceColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 198fdeae-c82f-4dcb-b8b5-a9fb742bb82d
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: c37afeb8-e386-4e5b-91e6-987ff50310ea
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: 05ea58b3-5efa-47a0-91fd-13936b76a3ed
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ISOWeek
+		dataType: int64
+		formatString: 0
+		lineageTag: d8696820-e392-44c7-b504-d5962af45c1f
+		summarizeBy: sum
+		sourceColumn: ISOWeek
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e8b8f55b-896e-4462-80ef-bad0eeca721f
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: c2dc4042-ef24-4b15-b847-7b79a9a58822
+		summarizeBy: sum
+		sourceColumn: FiscalYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ab31429-9a0b-4888-98c8-27d2e53bfbae
+		summarizeBy: sum
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month short' = LEFT(DimDate[MonthName], 3)
+		lineageTag: 26b19cfd-e3d7-4f24-ba4d-14cba9bd087f
+		summarizeBy: none
+		sortByColumn: FiscalPeriod
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\DimDate.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", Int64.Type}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"YearMonth", type date}, {"YearMonthSort", Int64.Type}, {"DayOfMonth", Int64.Type}, {"DayOfWeekNumber", Int64.Type}, {"DayName", type text}, {"ISOWeek", Int64.Type}, {"IsWeekend", type logical}, {"FiscalYear", Int64.Type}, {"FiscalPeriod", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

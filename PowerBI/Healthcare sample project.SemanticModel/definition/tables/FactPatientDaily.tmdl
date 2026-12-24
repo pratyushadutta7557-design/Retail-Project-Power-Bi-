@@ -1,0 +1,270 @@
+table FactPatientDaily
+	lineageTag: 82fe0fe6-4907-459b-b94c-dc1cd7ef8af3
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f83a47e6-bfec-4354-a27e-f2fbc6385ec8
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ff5eac43-9c7e-4253-af21-07df5878818c
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 061c78f1-4f1d-4b42-891b-3b8456b4899e
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f02784af-cf1e-42d0-9d32-c180aaedf123
+		summarizeBy: none
+		sourceColumn: PayerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EncounterCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c929610-7788-4a4d-ba0c-e05e2362837a
+		summarizeBy: sum
+		sourceColumn: EncounterCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column InpatientAdmissions
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ff101f6-7587-4218-95d8-028e44a00a9a
+		summarizeBy: sum
+		sourceColumn: InpatientAdmissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutpatientVisits
+		dataType: int64
+		formatString: 0
+		lineageTag: c390d185-ecdd-4329-b3f5-9675ef6c2088
+		summarizeBy: sum
+		sourceColumn: OutpatientVisits
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDVisits
+		dataType: int64
+		formatString: 0
+		lineageTag: e06b6ac5-4c97-4edf-865f-23e505a562f0
+		summarizeBy: sum
+		sourceColumn: EDVisits
+
+		annotation SummarizationSetBy = Automatic
+
+	column ObservationVisits
+		dataType: int64
+		formatString: 0
+		lineageTag: b41bfd23-76a0-423a-8cfe-d8c5fb84e571
+		summarizeBy: sum
+		sourceColumn: ObservationVisits
+
+		annotation SummarizationSetBy = Automatic
+
+	column DischargeCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 7acd4f56-25f4-4ae0-9598-9eceb21e8638
+		summarizeBy: sum
+		sourceColumn: DischargeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleLOSDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: 292585ca-2c85-4f23-a70f-5b8265c8cf5b
+		summarizeBy: sum
+		sourceColumn: EligibleLOSDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalLengthOfStayDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 424efb9e-2296-4f3a-8883-95fc89228a6a
+		summarizeBy: sum
+		sourceColumn: TotalLengthOfStayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledAppointments
+		dataType: int64
+		formatString: 0
+		lineageTag: e795b878-2ea3-4c10-9b8b-931536f34362
+		summarizeBy: sum
+		sourceColumn: ScheduledAppointments
+
+		annotation SummarizationSetBy = Automatic
+
+	column NoShowAppointments
+		dataType: int64
+		formatString: 0
+		lineageTag: f8e141a5-f999-4738-bb09-c413942dbc78
+		summarizeBy: sum
+		sourceColumn: NoShowAppointments
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDAdmittedCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 53ec506a-76bd-4d46-86ed-b7946388738c
+		summarizeBy: sum
+		sourceColumn: EDAdmittedCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column LWBSCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c07f84f-cb30-4ff0-9461-bf525f1a0f79
+		summarizeBy: sum
+		sourceColumn: LWBSCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalEDWaitMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1577d50f-3478-42cd-8f7e-4704717d85d6
+		summarizeBy: sum
+		sourceColumn: TotalEDWaitMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EDWaitEligibleCount
+		dataType: int64
+		formatString: 0
+		lineageTag: e81a3f47-7e12-4876-9941-8ad7b5b464e4
+		summarizeBy: sum
+		sourceColumn: EDWaitEligibleCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalBoardingMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 499275cd-2178-46da-a2fc-0703c9497297
+		summarizeBy: sum
+		sourceColumn: TotalBoardingMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column BoardedPatientCount
+		dataType: int64
+		formatString: 0
+		lineageTag: a1804f1c-0b90-4f80-a6d8-bdd41db50f15
+		summarizeBy: sum
+		sourceColumn: BoardedPatientCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DRGWeightSum
+		dataType: double
+		lineageTag: 14fc5c92-c5ee-41a5-a5e4-0f14402711e1
+		summarizeBy: sum
+		sourceColumn: DRGWeightSum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CMIEligibleDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: 9728d1fc-6b89-4f7e-8b2f-3c656fe8ac25
+		summarizeBy: sum
+		sourceColumn: CMIEligibleDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossInpatientCharges
+		dataType: double
+		lineageTag: 780848a4-e72d-47b8-bde8-7839804962b2
+		summarizeBy: sum
+		sourceColumn: GrossInpatientCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossEDCharges
+		dataType: double
+		lineageTag: 9620f9b9-dfb1-4df5-bf86-126113d506ca
+		summarizeBy: sum
+		sourceColumn: GrossEDCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossOtherOutpatientCharges
+		dataType: double
+		lineageTag: c97daac4-75f4-4fe1-8fa8-f874ea03dffa
+		summarizeBy: sum
+		sourceColumn: GrossOtherOutpatientCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetPatientServiceRevenue
+		dataType: double
+		lineageTag: e3197e1c-ff96-4b2c-a6d5-7899b7b3540c
+		summarizeBy: sum
+		sourceColumn: NetPatientServiceRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReferralsEligible = ROUND ( [InpatientAdmissions] * 0.25 + [OutpatientVisits] * 0.03 , 0 )
+		lineageTag: cb22d5fc-514a-4430-8089-27c187ce1456
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReferralsConverted = ROUND ( [ReferralsEligible] * 0.62 , 0 )
+		lineageTag: 37f2cd61-3054-4e29-a061-8d3085b79c56
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactPatientDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactPatientDaily.csv"), [Delimiter = ",", Columns = 26, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"DepartmentKey", Int64.Type}, {"PayerKey", Int64.Type}, {"EncounterCount", Int64.Type}, {"InpatientAdmissions", Int64.Type}, {"OutpatientVisits", Int64.Type}, {"EDVisits", Int64.Type}, {"ObservationVisits", Int64.Type}, {"DischargeCount", Int64.Type}, {"EligibleLOSDischarges", Int64.Type}, {"TotalLengthOfStayDays", Int64.Type}, {"ScheduledAppointments", Int64.Type}, {"NoShowAppointments", Int64.Type}, {"EDAdmittedCount", Int64.Type}, {"LWBSCount", Int64.Type}, {"TotalEDWaitMinutes", Int64.Type}, {"EDWaitEligibleCount", Int64.Type}, {"TotalBoardingMinutes", Int64.Type}, {"BoardedPatientCount", Int64.Type}, {"DRGWeightSum", type number}, {"CMIEligibleDischarges", Int64.Type}, {"GrossInpatientCharges", type number}, {"GrossEDCharges", type number}, {"GrossOtherOutpatientCharges", type number}, {"NetPatientServiceRevenue", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

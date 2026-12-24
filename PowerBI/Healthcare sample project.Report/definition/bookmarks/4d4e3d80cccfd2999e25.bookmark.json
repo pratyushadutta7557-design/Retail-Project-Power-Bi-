@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset 03 Revenue Cycle",
+  "name": "4d4e3d80cccfd2999e25",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "33b39e86ec43e49b4c80",
+      "8c212631404af1898c27"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "82af4f854304d924c2aa1913",
+    "sections": {
+      "82af4f854304d924c2aa1913": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

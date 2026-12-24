@@ -1,0 +1,167 @@
+table FactSupplyChainDaily
+	lineageTag: 85149333-7959-4c8e-881a-1a2163a787f8
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b060e2f-7ec4-4014-afe2-a7fe81ff7afc
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e3855ac-5067-4cd7-bf58-4487ce26963f
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cc9d074-7aa3-481a-b58d-21b748cd6d3a
+		summarizeBy: none
+		sourceColumn: ProductCategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpeningInventoryValue
+		dataType: double
+		lineageTag: b663d9b3-c8cf-4159-b558-04299369bced
+		summarizeBy: sum
+		sourceColumn: OpeningInventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClosingInventoryValue
+		dataType: double
+		lineageTag: 4e77985c-80d2-45e3-8cd6-6f9bf0c30ba4
+		summarizeBy: sum
+		sourceColumn: ClosingInventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PurchaseAmount
+		dataType: double
+		lineageTag: c257f98d-5a03-473d-8235-2f4b7527f453
+		summarizeBy: sum
+		sourceColumn: PurchaseAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ConsumptionCost
+		dataType: double
+		lineageTag: d05ce601-9df3-40d4-918d-4eae43b03df7
+		summarizeBy: sum
+		sourceColumn: ConsumptionCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WastageValue
+		dataType: double
+		lineageTag: b1281f1b-8681-4d59-83f9-4b9b790b92f0
+		summarizeBy: sum
+		sourceColumn: WastageValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExpiredInventoryValue
+		dataType: double
+		lineageTag: 7f3a9314-0407-4a6a-884d-0b8fddb03811
+		summarizeBy: sum
+		sourceColumn: ExpiredInventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NearExpiryInventoryValue
+		dataType: double
+		lineageTag: 7589849a-78fc-4920-87b7-ab6b665df3a9
+		summarizeBy: sum
+		sourceColumn: NearExpiryInventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EligibleSKUDays
+		dataType: int64
+		formatString: 0
+		lineageTag: cf4eac70-5f59-4924-89a8-abec73026ec1
+		summarizeBy: sum
+		sourceColumn: EligibleSKUDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutSKUDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a7d69e3-f60b-4c88-819b-0f4c97ce8a15
+		summarizeBy: sum
+		sourceColumn: StockoutSKUDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseOrderCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 58112f75-adc3-4cf7-ae00-46fc2a89b2bc
+		summarizeBy: sum
+		sourceColumn: PurchaseOrderCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleDeliveryCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 174f9272-ad72-4b45-8929-5b1f282c4029
+		summarizeBy: sum
+		sourceColumn: EligibleDeliveryCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnTimeDeliveryCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 913cf2fd-c5b5-4e17-81ab-8f295e11b61c
+		summarizeBy: sum
+		sourceColumn: OnTimeDeliveryCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchasePriceVariance
+		dataType: double
+		lineageTag: 9c79132b-2f34-4abd-8e98-a4820c979265
+		summarizeBy: sum
+		sourceColumn: PurchasePriceVariance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactSupplyChainDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactSupplyChainDaily.csv"), [Delimiter = ",", Columns = 16, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"ProductCategoryKey", Int64.Type}, {"OpeningInventoryValue", type number}, {"ClosingInventoryValue", type number}, {"PurchaseAmount", type number}, {"ConsumptionCost", type number}, {"WastageValue", type number}, {"ExpiredInventoryValue", type number}, {"NearExpiryInventoryValue", type number}, {"EligibleSKUDays", Int64.Type}, {"StockoutSKUDays", Int64.Type}, {"PurchaseOrderCount", Int64.Type}, {"EligibleDeliveryCount", Int64.Type}, {"OnTimeDeliveryCount", Int64.Type}, {"PurchasePriceVariance", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,2271 @@
+table 'Measurs Table'
+	lineageTag: 978d5b69-6fde-4460-b791-50d8d64587ed
+
+	measure 'Reporting Days' = DISTINCTCOUNT ( DimDate[DateKey] )
+		lineageTag: ace06e93-5416-43fe-b62e-1844ba1f4122
+
+	measure 'Reporting Months' = DISTINCTCOUNT ( DimDate[YearMonthSort] )
+		lineageTag: 17877a14-5651-4e67-8c71-0a6e1b01e855
+
+	measure 'Reporting Hours' = [Reporting Days] * 24
+		lineageTag: 78e5f257-0a26-42ea-91bd-2459b3e2ed10
+
+	measure 'Total Hospitals' = DISTINCTCOUNT ( DimFacility[FacilityKey] )
+		lineageTag: cbb7f845-179e-4373-aafc-cc4e0370da36
+
+	measure 'Total Licensed Beds' = SUM ( DimFacility[LicensedBeds] )
+		lineageTag: ba0bdd07-bc2e-49a6-a830-2d20c9ba7a35
+
+	measure 'Baseline In-Service Beds' = SUM ( DimFacility[BaselineStaffedBeds] )
+		lineageTag: 022ad549-2ebc-4ad8-b0ce-549f2a2bf2b4
+
+	measure 'Reporting Start Date' = MIN ( DimDate[Date] )
+		lineageTag: 9c8c2040-97ef-472f-a4c8-1f1bee90efd4
+
+	measure 'Reporting End Date' = MAX ( DimDate[Date] )
+		lineageTag: 76b2c040-db48-4ef7-ab23-b1b4fff8fc24
+
+	measure 'Last Reporting Month' = FORMAT ( MAX ( DimDate[Date] ), "MMMM yyyy" )
+		lineageTag: 0a316140-3672-4e3f-9371-351706dc3f7d
+
+	measure 'Licensed Bed Days' = SUM ( FactOperationsDaily[LicensedBeds] )
+		lineageTag: 0f053c0a-df62-4842-b632-728b8c6fa34b
+
+	measure 'Staffed Bed Days' = SUM ( FactOperationsDaily[StaffedBeds] )
+		lineageTag: bbe76481-8cdf-43be-9cf9-df7a4c541789
+
+	measure 'In-Service Bed Hours' = SUM ( FactOperationsDaily[InServiceBedHours] )
+		lineageTag: d9bc7fd8-dd08-490a-a256-9c17ceeeac1b
+
+	measure 'Occupied Bed Hours' = SUM ( FactOperationsDaily[OccupiedBedHours] )
+		lineageTag: 30fc56c9-d60a-4f40-a669-0dc48afb0221
+
+	measure 'Unoccupied In-Service Bed Hours' = [In-Service Bed Hours] - [Occupied Bed Hours]
+		lineageTag: 2f13231a-9e08-4ebe-b9e6-b10580c0f784
+
+	measure 'In-Service Bed Days' = [In-Service Bed Hours] / 24
+		lineageTag: 445916ee-304d-4e72-9bbe-af870c5786a0
+
+	measure 'Occupied Bed Days' = [Occupied Bed Hours] / 24
+		lineageTag: 64e21b39-802f-4bfb-9b5b-5a216d9e1d2b
+
+	measure 'Operations Patient Days' = SUM ( FactOperationsDaily[PatientDays] )
+		lineageTag: 2d38617c-941a-4d2b-a1fe-d49c840ae8a8
+
+	measure 'Total Encounters' = SUM ( FactPatientDaily[EncounterCount] )
+		formatString: #,0
+		lineageTag: ea3359af-b330-4f2b-830c-3e21a4a4eeb7
+
+	measure 'Inpatient Admissions' = SUM ( FactPatientDaily[InpatientAdmissions] )
+		formatString: #,0
+		lineageTag: 0c21928c-43e8-4d21-a34b-99eafd7b419b
+
+	measure 'Inpatient Discharges' = SUM ( FactPatientDaily[DischargeCount] )
+		lineageTag: db2ab81e-d96d-4e90-9f15-41e3ffa40c97
+
+	measure 'Outpatient Visits' = SUM ( FactPatientDaily[OutpatientVisits] )
+		formatString: #,0
+		lineageTag: 1d4ffa59-32aa-434f-a5f0-a01a05b4c2e5
+
+	measure 'ED Visits' = SUM ( FactPatientDaily[EDVisits] )
+		formatString: #,0
+		lineageTag: 26adbfe6-ca22-4914-b57e-d0ecf39cc274
+
+	measure 'Observation Visits' = SUM ( FactPatientDaily[ObservationVisits] )
+		lineageTag: d345efb9-9356-4315-8d60-0b83e35dd473
+
+	measure 'Total Ambulatory Encounters' = [Outpatient Visits] + [ED Visits] + [Observation Visits]
+		lineageTag: 71cb6a3f-8b68-4a03-8ce2-d5b9fb71eeaa
+
+	measure 'Patient Gross Charges' = SUM ( FactPatientDaily[GrossInpatientCharges] ) + SUM ( FactPatientDaily[GrossEDCharges] ) + SUM ( FactPatientDaily[GrossOtherOutpatientCharges] )
+		lineageTag: 6ba321de-e552-486c-b308-014fcabbc04b
+
+	measure 'Clinical Patient Days' = SUM ( FactQualityDaily[PatientDays] )
+		lineageTag: 98e92fad-3e9a-44ae-b1a2-d8da9ee66498
+
+	measure 'Actual Amount' = SUM ( FactFinanceDaily[ActualAmount] )
+		lineageTag: f801e056-9e0e-4839-a806-8f8cd3e3bc84
+
+	measure 'Budget Amount' = SUM ( FactFinanceDaily[BudgetAmount] )
+		lineageTag: 37d0a895-407d-47db-83a0-5ef230059777
+
+	measure 'Net Patient Service Revenue' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Net patient revenue" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 29b9d0ed-aeb4-4bc7-971c-542da2f5f2ac
+
+	measure 'Other Operating Revenue' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Other operating revenue" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 1e4b2e43-8f0a-4d38-81c2-0cf2f58efa06
+
+	measure 'Operating Revenue' = [Net Patient Service Revenue] + [Other Operating Revenue]
+		formatString: $#,0;($#,0);$0
+		lineageTag: 7334732f-45f6-4ba3-9121-66f5911e131e
+
+	measure 'Labor and Benefits Expense' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Labor" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: f30132c6-6aec-49b6-840c-7889221587ff
+
+	measure 'Medical Supply Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Medical Supplies" )
+		lineageTag: c3c65c44-634d-4b93-846e-ebe800eb5b8a
+
+	measure 'Pharmaceutical Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Pharmaceutical" )
+		lineageTag: 43e61f77-f14b-4f23-aa7a-059e05fbecd8
+
+	measure 'Supplies and Medication Expense' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Supplies" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 97098ec0-420b-4f38-9558-8f6ceaf710a1
+
+	measure 'Purchased Services Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Purchased Services" )
+		lineageTag: e43cc5af-4dca-472f-b717-2812ba31ef29
+
+	measure 'Administrative Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Administrative" )
+		lineageTag: ade68c3f-27a5-40ef-9e86-de1f77a025da
+
+	measure 'Utilities Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Utilities" )
+		lineageTag: 85b4c100-09a7-48b0-9848-d288e215000d
+
+	measure 'Maintenance Expense' = CALCULATE ( [Actual Amount], DimGLAccount[PLGroup] = "Maintenance" )
+		lineageTag: 37222787-d97e-4408-ad5f-e249be4ec383
+
+	measure 'Other Operating Expenses' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Other expenses" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: fb369592-d8ce-4ca9-9ab8-b17c2bbeeaee
+
+	measure 'Depreciation and Amortization' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Depreciation" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 0822e209-35dd-4ece-9c32-eb3c10bddb40
+
+	measure 'Operating Expenses' = CALCULATE ( [Actual Amount], KEEPFILTERS ( DimGLAccount[AccountType] = "Expense" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 6c5d3da1-2cc8-40c8-a7bc-afc9f1e0197d
+
+	measure 'Operating Income' = [Operating Revenue] - [Operating Expenses]
+		formatString: $#,0;($#,0);$0
+		lineageTag: cdbef232-23c5-481a-9b80-a779d0ebd466
+
+	measure 'Operating EBITDA Proxy' = [Operating Income] + [Depreciation and Amortization]
+		lineageTag: 4c7da73b-6486-405d-9831-e7eb1e08b6d4
+
+	measure 'Variable Operating Costs' = CALCULATE ( [Operating Expenses], DimGLAccount[VariableCostFlag] = TRUE () )
+		lineageTag: d5007580-49a1-4d74-926c-e7894cc20a3e
+
+	measure 'Fixed Operating Costs' = [Operating Expenses] - [Variable Operating Costs]
+		lineageTag: 52575e77-5266-43f5-bb84-a0999bd64ea4
+
+	measure 'Contribution Margin' = [Operating Revenue] - [Variable Operating Costs]
+		lineageTag: e5fc051c-ba66-4ab8-8bae-94a2a04435ea
+
+	measure 'Operating Margin %' = DIVIDE ( [Operating Income], [Operating Revenue] )
+		formatString: 0.00%
+		lineageTag: 8aaad263-480f-4b38-a756-c755d6ea9741
+
+	measure 'Operating EBITDA Margin %' = DIVIDE ( [Operating EBITDA Proxy], [Operating Revenue] )
+		lineageTag: d8d12d16-4b51-40b5-8070-b6fa5e8a17f0
+
+	measure 'Contribution Margin %' = DIVIDE ( [Contribution Margin], [Operating Revenue] )
+		lineageTag: 74486ddb-11f2-4e00-a3cb-26177ed49e29
+
+	measure 'Labor Cost %' = DIVIDE ( [Labor and Benefits Expense], [Operating Revenue] )
+		formatString: 0.0%
+		lineageTag: 3ddb8c07-b0be-401b-a782-903b7979eb09
+
+	measure 'Supply Cost %' = DIVIDE ( [Supplies and Medication Expense], [Operating Revenue] )
+		lineageTag: cc147a0d-5923-4d26-bdcf-2460ce62686e
+
+	measure 'Pharmaceutical Cost %' = DIVIDE ( [Pharmaceutical Expense], [Operating Revenue] )
+		lineageTag: 58fbb5a9-9ce0-42b6-bd54-7eeec97a47ec
+
+	measure 'Operating Expense Ratio %' = DIVIDE ( [Operating Expenses], [Operating Revenue] )
+		lineageTag: 83b5a9c3-7c7b-480b-b1b8-68b592bb8b81
+
+	measure 'Fixed Cost %' = DIVIDE ( [Fixed Operating Costs], [Operating Expenses] )
+		lineageTag: f7cb8830-0b58-47e7-a3f7-72c0af5b57ee
+
+	measure 'Variable Cost %' = DIVIDE ( [Variable Operating Costs], [Operating Expenses] )
+		lineageTag: 21408ce2-1bde-4857-823f-15265652c0b8
+
+	measure 'Patient Revenue Contribution %' = DIVIDE ( [Net Patient Service Revenue], [Operating Revenue] )
+		lineageTag: 93313252-3fd7-487f-bba1-bc8aed161e22
+
+	measure 'Revenue per Encounter' = DIVIDE ( [Operating Revenue], [Total Encounters] )
+		lineageTag: cad2f363-621b-47be-8422-1064be5ebf3a
+
+	measure 'Expense per Encounter' = DIVIDE ( [Operating Expenses], [Total Encounters] )
+		lineageTag: 82453812-a180-4512-aeab-77f1df4ebe3e
+
+	measure 'Operating Income per Encounter' = DIVIDE ( [Operating Income], [Total Encounters] )
+		lineageTag: 65299645-1922-49b8-bce4-c06c165ee084
+
+	measure 'Revenue per Hospital' = DIVIDE ( [Operating Revenue], [Total Hospitals] )
+		lineageTag: 1085042f-d65c-4b8e-b17e-b814565f889f
+
+	measure 'Revenue per Reporting Day' = DIVIDE ( [Operating Revenue], [Reporting Days] )
+		lineageTag: ff1e4822-d0b6-4b5e-b08a-494f16dbe100
+
+	measure 'Revenue per In-Service Bed-Day' = DIVIDE ( [Operating Revenue], [In-Service Bed Days] )
+		lineageTag: ae47920c-cc3a-4720-b529-1c6adb814ff7
+
+	measure 'Budget Net Patient Revenue' = CALCULATE ( [Budget Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Net patient revenue" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 03176e37-b8b4-46aa-9e9b-b66fbcf1df78
+
+	measure 'Budget Other Operating Revenue' = CALCULATE ( [Budget Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Other operating revenue" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: c93a5ec8-759a-41c7-86f4-00d91a9cae0f
+
+	measure 'Budget Operating Revenue' = [Budget Net Patient Revenue] + [Budget Other Operating Revenue]
+		formatString: $#,0;($#,0);$0
+		lineageTag: 750e7c5c-2d91-4616-93f3-d737f03f525f
+
+	measure 'Budget Operating Expenses' = CALCULATE ( [Budget Amount], KEEPFILTERS ( DimGLAccount[AccountType] = "Expense" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: b96b4d51-6f76-4a2c-9c75-0b01334cd1c2
+
+	measure 'Budget Operating Income' = [Budget Operating Revenue] - [Budget Operating Expenses]
+		formatString: $#,0;($#,0);$0
+		lineageTag: 92d5bd25-9fff-46be-b647-398f8ba0348e
+
+	measure 'Budget Operating Margin %' = DIVIDE ( [Budget Operating Income], [Budget Operating Revenue] )
+		lineageTag: 40a98089-0211-4057-9f31-e5fe9fb3f1e7
+
+	measure 'Budget Labor Cost' = CALCULATE ( [Budget Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Labor" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: ce35d1fb-c974-43f8-a962-746c054e8947
+
+	measure 'Budget Supply Cost' = CALCULATE ( [Budget Amount], KEEPFILTERS ( DimGLAccount[PLGroup] = "Supplies" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 91b6a003-2d31-4ee2-9fb1-e753f5572d3d
+
+	measure 'Revenue Budget Variance' = [Operating Revenue] - [Budget Operating Revenue]
+		lineageTag: ede08bc8-4710-4abb-8ba3-934553321eaf
+
+	measure 'Revenue Budget Variance %' = DIVIDE ( [Revenue Budget Variance], [Budget Operating Revenue] )
+		lineageTag: a3026eea-1998-4c17-98d0-cead3b3dcde3
+
+	measure 'Expense Budget Variance' = [Budget Operating Expenses] - [Operating Expenses]
+		lineageTag: 466d4015-b94e-403f-ba11-0e17435704c6
+
+	measure 'Expense Budget Variance %' = DIVIDE ( [Expense Budget Variance], [Budget Operating Expenses] )
+		lineageTag: fda4215f-8683-48f7-9a39-72a884a5660d
+
+	measure 'Income Budget Variance' = [Operating Income] - [Budget Operating Income]
+		formatString: $#,0;($#,0);$0
+		lineageTag: a2718b2f-a800-418b-b55d-635bb98af2f5
+
+	measure 'Income Budget Variance %' = DIVIDE ( [Income Budget Variance], [Budget Operating Income] )
+		lineageTag: 2b25b7a8-c3f6-407f-8da0-998d1ed6880a
+
+	measure 'Margin Budget Variance PP' = ( [Operating Margin %] - [Budget Operating Margin %] ) * 100
+		lineageTag: bfeb73e0-77ed-407d-a06e-6ad386279a91
+
+	measure 'Labor Budget Variance' = [Budget Labor Cost] - [Labor and Benefits Expense]
+		lineageTag: 089bb91f-89e7-4859-8cd9-53d7dca7128b
+
+	measure 'Supply Budget Variance' = [Budget Supply Cost] - [Supplies and Medication Expense]
+		lineageTag: c10a61fc-e9e3-42ba-9747-ff39b819c4ac
+
+	measure 'Revenue Budget Achievement %' = DIVIDE ( [Operating Revenue], [Budget Operating Revenue] )
+		lineageTag: 9fb0cff3-8516-4f23-a2fe-1591181afbc1
+
+	measure 'Income Budget Achievement %' = DIVIDE ( [Operating Income], [Budget Operating Income] )
+		lineageTag: abd49057-372e-48f2-8a48-8814c8d3d107
+
+	measure 'Gross Patient Charges' = SUM ( FactRevenueCycleDaily[GrossCharges] )
+		lineageTag: 65ebe742-bfe7-4ad7-ae26-f7e339942a8d
+
+	measure 'Allowed Amount' = SUM ( FactRevenueCycleDaily[AllowedAmount] )
+		lineageTag: 37d2a254-03a2-45d3-84f7-2719b4566726
+
+	measure 'RCM Net Revenue' = [Allowed Amount]
+		lineageTag: 02a86c48-804d-432a-8a29-de79c18dbbfa
+
+	measure 'Contractual Adjustments' = SUM ( FactRevenueCycleDaily[ContractualAdjustments] )
+		lineageTag: 44f2a7ac-b313-434b-9099-6c026e8342cf
+
+	measure 'Denial Write-Off Amount' = SUM ( FactRevenueCycleDaily[DenialWriteOffAmount] )
+		lineageTag: 5f5d3d7e-a132-4509-830f-eb124b5f228a
+
+	measure 'Denial Recovery Amount' = SUM ( FactRevenueCycleDaily[DenialRecoveryAmount] )
+		lineageTag: 1b175715-37cd-443d-93a9-33c142e730c3
+
+	measure 'Claims Submitted' = SUM ( FactRevenueCycleDaily[SubmittedClaimCount] )
+		lineageTag: 27b66946-103b-48eb-80b8-ee3523f36f3a
+
+	measure 'Claims Adjudicated' = SUM ( FactRevenueCycleDaily[AdjudicatedClaimCount] )
+		lineageTag: 40623cbd-d298-49e3-af38-9f545d01bda5
+
+	measure 'Eligible Clean Claims' = SUM ( FactRevenueCycleDaily[CleanClaimEligibleCount] )
+		lineageTag: 3f318058-de4d-4f66-aac8-cbad57b96175
+
+	measure 'Clean Claims' = SUM ( FactRevenueCycleDaily[CleanClaimCount] )
+		lineageTag: 1bb5458c-b5ca-44af-8a9c-62e2b662b81c
+
+	measure 'Non-Clean Claims' = [Eligible Clean Claims] - [Clean Claims]
+		lineageTag: d9a0e7f1-e61e-4c46-9b6c-e3259c9aad7e
+
+	measure 'Initial Denied Claims' = SUM ( FactRevenueCycleDaily[DeniedClaimCount] )
+		formatString: #,0
+		lineageTag: 1beb6742-ebb9-46be-81fb-4698c287d35f
+
+	measure 'Initial Denied Amount' = SUM ( FactRevenueCycleDaily[DeniedAmount] )
+		lineageTag: cff39f9b-6829-4534-b92c-536a0a130a94
+
+	measure 'Average Initial Denied Amount' = DIVIDE ( [Initial Denied Amount], [Initial Denied Claims] )
+		lineageTag: 7030ab21-8b12-401c-b2f0-644cbeff268e
+
+	measure 'Resolved Appeals' = SUM ( FactRevenueCycleDaily[ResolvedAppealCount] )
+		lineageTag: e6ed4a66-c5d8-43ab-a795-7dd910ebb0af
+
+	measure 'Appeals Successful' = SUM ( FactRevenueCycleDaily[SuccessfulAppealCount] )
+		lineageTag: 25c11ce8-d9f1-4a24-8955-8f11c640ae10
+
+	measure 'Unsuccessful Resolved Appeals' = [Resolved Appeals] - [Appeals Successful]
+		lineageTag: 603d7470-22fc-46b8-9334-6c86e556193a
+
+	measure 'Insurance Payments' = SUM ( FactRevenueCycleDaily[InsurancePayments] )
+		lineageTag: 25b64a9a-aa81-43e1-8dd6-0098d77d40b7
+
+	measure 'Patient Payments' = SUM ( FactRevenueCycleDaily[PatientPayments] )
+		lineageTag: c6efbf13-b891-4a2b-b790-905fef6dd30a
+
+	measure 'Total Gross Collections' = [Insurance Payments] + [Patient Payments]
+		lineageTag: 9c8d780c-bb6d-4eb5-9c40-9a80a8c4004e
+
+	measure 'Matured Cohort Collections' = SUM ( FactRevenueCycleDaily[MaturedCohortCollections] )
+		lineageTag: c12c85d6-2c58-4600-bafd-bc008fa6ee15
+
+	measure 'Matured Cohort Collectible' = SUM ( FactRevenueCycleDaily[MaturedCollectibleAmount] )
+		lineageTag: 36d0844c-452e-460e-b831-6307d86b4792
+
+	measure 'Net Collections' = [Matured Cohort Collections]
+		lineageTag: 783ff935-19ce-48d7-9aac-6b5aff31fe20
+
+	measure 'Net Collection Rate %' = DIVIDE ( [Matured Cohort Collections], [Matured Cohort Collectible] )
+		formatString: 0.0%
+		lineageTag: 0fa4e84d-aa91-4951-8e02-31e13bf540bc
+
+	measure 'Insurance Collection Contribution %' = DIVIDE ( [Insurance Payments], [Total Gross Collections] )
+		lineageTag: 30f8e46b-7708-44e7-8c78-95b9b0762fc8
+
+	measure 'Patient Collection Contribution %' = DIVIDE ( [Patient Payments], [Total Gross Collections] )
+		lineageTag: aefe04cf-9112-452a-8129-df96eedbe957
+
+	measure 'Contractual Adjustment Ratio %' = DIVIDE ( [Contractual Adjustments], [Gross Patient Charges] )
+		lineageTag: 700c62bb-916a-41fb-abd7-0187538292a6
+
+	measure 'Allowed Amount to Gross Charges %' = DIVIDE ( [Allowed Amount], [Gross Patient Charges] )
+		lineageTag: aa21bace-f442-4234-bee3-d0c1442ddac7
+
+	measure 'Net Revenue to Gross Charges %' = DIVIDE ( [RCM Net Revenue], [Gross Patient Charges] )
+		lineageTag: dcddcc4c-39df-4835-9101-20a2b25a4f10
+
+	measure 'Denial Write-Off Rate %' = DIVIDE ( [Denial Write-Off Amount], [RCM Net Revenue] )
+		lineageTag: 66892a67-ceb8-411a-9341-0d44fb46132b
+
+	measure 'Initial Denial Rate %' = DIVIDE ( [Initial Denied Claims], [Claims Adjudicated] )
+		formatString: 0.0%
+		lineageTag: 57e67596-45f3-4f94-a065-68ba780e53cd
+
+	measure 'Clean Claim Rate %' = DIVIDE ( [Clean Claims], [Eligible Clean Claims] )
+		formatString: 0.0%
+		lineageTag: 522fc7f5-3ab3-4d92-a73e-55093148608f
+
+	measure 'Appeal Success Rate %' = DIVIDE ( [Appeals Successful], [Resolved Appeals] )
+		lineageTag: e20c2b18-df11-4cbe-9a10-1805ec7deb2f
+
+	measure 'Opening A/R' = CALCULATE ( SUM ( FactRevenueCycleDaily[OpeningAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MIN ( DimDate[DateKey] ) )
+		lineageTag: 1915a7f8-bbf0-422c-bf1b-ab3cab03591e
+
+	measure 'Closing A/R' = CALCULATE ( SUM ( FactRevenueCycleDaily[OutstandingAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 73e44756-4f67-418c-9e89-ba2e05b8f0a7
+
+	measure 'Closing Billed A/R' = CALCULATE ( SUM ( FactRevenueCycleDaily[BilledAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 5c4ed0bc-c7d5-4b91-982a-517b51683080
+
+	measure 'A/R 0-30 Days' = CALCULATE ( SUM ( FactRevenueCycleDaily[AR_0_30] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: b8c20d54-77a0-4b1d-a0ff-6c6d59f67585
+
+	measure 'A/R 31-60 Days' = CALCULATE ( SUM ( FactRevenueCycleDaily[AR_31_60] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 95e87cec-2d40-42f5-97dc-bfb1d19adffd
+
+	measure 'A/R 61-90 Days' = CALCULATE ( SUM ( FactRevenueCycleDaily[AR_61_90] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 194e8ff6-a281-4d03-9a9a-4d1969ceb7a5
+
+	measure 'A/R 91-120 Days' = CALCULATE ( SUM ( FactRevenueCycleDaily[AR_91_120] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: d0d60823-9bca-4671-b170-f2bc69449988
+
+	measure 'A/R Above 120 Days' = CALCULATE ( SUM ( FactRevenueCycleDaily[AR_120_Plus] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 8e193b61-8422-43ea-9500-094daa0d7d4c
+
+	measure 'Unbilled A/R' = CALCULATE ( SUM ( FactRevenueCycleDaily[UnbilledAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		lineageTag: 0e6d33a7-31cc-4492-989a-3d82594c47b8
+
+	measure 'DNFB Amount' = CALCULATE ( SUM ( FactRevenueCycleDaily[DNFBBalance] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		lineageTag: 3919aa10-2cc0-44f1-8dbe-6c4bea0f64b8
+
+	measure 'A/R Above 60 Days' = [A/R 61-90 Days] + [A/R 91-120 Days] + [A/R Above 120 Days]
+		lineageTag: 903d42f8-1415-49e1-abca-3ad7fc8416c5
+
+	measure 'A/R Above 90 Days' = [A/R 91-120 Days] + [A/R Above 120 Days]
+		lineageTag: 1948d380-e15e-4863-9559-976e9a86b274
+
+	measure 'A/R 0-30 Days %' = DIVIDE ( [A/R 0-30 Days], [Closing Billed A/R] )
+		lineageTag: 9c4a07c7-06bf-4b12-852c-b484379c8800
+
+	measure 'A/R 31-60 Days %' = DIVIDE ( [A/R 31-60 Days], [Closing Billed A/R] )
+		lineageTag: 303bce22-ff34-4c41-a56f-8b0f24694b6d
+
+	measure 'A/R 61-90 Days %' = DIVIDE ( [A/R 61-90 Days], [Closing Billed A/R] )
+		lineageTag: 1aaf9dc7-5ec8-40a2-925e-8d4c43254f50
+
+	measure 'A/R Above 60 Days %' = DIVIDE ( [A/R Above 60 Days], [Closing Billed A/R] )
+		lineageTag: 4b2abf82-0baa-43da-8370-266214ececa2
+
+	measure 'A/R Above 90 Days %' = DIVIDE ( [A/R Above 90 Days], [Closing Billed A/R] )
+		formatString: 0.0%
+		lineageTag: f9de665c-26a8-4870-91e0-57c11ddee00e
+
+	measure 'A/R Above 120 Days %' = DIVIDE ( [A/R Above 120 Days], [Closing Billed A/R] )
+		lineageTag: a52ebfa1-1de4-45a5-8f03-0aee978f235e
+
+	measure 'A/R Movement' = [Closing A/R] - [Opening A/R]
+		lineageTag: e5047b5f-7674-4c57-b823-8d108e85cd7e
+
+	measure 'A/R Movement %' = DIVIDE ( [A/R Movement], [Opening A/R] )
+		lineageTag: 0d701d04-609b-4d8e-97d9-7cd8db3cd695
+
+	measure 'Trailing 3M RCM Net Revenue' = VAR LastDay = MAX ( DimDate[Date] ) VAR StartDay = EOMONTH ( LastDay, -3 ) + 1 RETURN CALCULATE ( [Allowed Amount], FILTER ( ALL ( DimDate ), DimDate[Date] >= StartDay && DimDate[Date] <= LastDay ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 930286aa-863e-4163-a6d2-f30c2afb1b52
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Trailing 3M Reporting Days' = VAR LastDay = MAX ( DimDate[Date] ) VAR StartDay = EOMONTH ( LastDay, -3 ) + 1 RETURN CALCULATE ( [Reporting Days], FILTER ( ALL ( DimDate ), DimDate[Date] >= StartDay && DimDate[Date] <= LastDay ) )
+		formatString: #,0
+		lineageTag: 588c0456-eee3-4c50-b210-645584f36c99
+
+	measure 'Average Daily Net Patient Revenue' = DIVIDE ( [Trailing 3M RCM Net Revenue], [Trailing 3M Reporting Days] )
+		lineageTag: 4a5f9421-1bb4-44c1-9673-f33bf2e62b50
+
+	measure 'Net Days in A/R' = DIVIDE ( [Closing A/R], [Average Daily Net Patient Revenue] )
+		formatString: 0.0
+		lineageTag: da8c3ac4-9f6c-4c16-babf-bdf817808b72
+
+	measure 'DNFB Days' = DIVIDE ( [DNFB Amount], [Average Daily Net Patient Revenue] )
+		lineageTag: 7e081d05-a570-47ae-8401-426b1a99708a
+
+	measure 'Inpatient Encounter Mix %' = DIVIDE ( [Inpatient Admissions], [Total Encounters] )
+		formatString: 0.0%
+		lineageTag: fb38e7cb-e253-4bb6-bcf0-9a4c8c210dfa
+
+	measure 'Outpatient Encounter Mix %' = DIVIDE ( [Outpatient Visits], [Total Encounters] )
+		formatString: 0.0%
+		lineageTag: e75a1e94-09cc-429d-8e70-b282f6bb5d87
+
+	measure 'ED Encounter Mix %' = DIVIDE ( [ED Visits], [Total Encounters] )
+		formatString: 0.0%
+		lineageTag: 7ff9e20b-3f8f-426a-aedd-3cb9a38c0d33
+
+	measure 'Observation Encounter Mix %' = DIVIDE ( [Observation Visits], [Total Encounters] )
+		formatString: 0.0%
+		lineageTag: 8fe386e6-9a31-4397-ad03-2214b7b50cec
+
+	measure 'Average Daily Encounters' = DIVIDE ( [Total Encounters], [Reporting Days] )
+		lineageTag: a331556a-d759-4267-a4f5-2dc5aeb5778c
+
+	measure 'Average Daily Admissions' = DIVIDE ( [Inpatient Admissions], [Reporting Days] )
+		lineageTag: e734d841-c2db-42c8-a30d-a44bdb8d8cf8
+
+	measure 'Average Daily Discharges' = DIVIDE ( [Inpatient Discharges], [Reporting Days] )
+		lineageTag: ca6383e6-20dd-43ed-b4b5-1f04d59cb0b7
+
+	measure 'Average Daily ED Visits' = DIVIDE ( [ED Visits], [Reporting Days] )
+		lineageTag: 169e9bca-2195-4264-9c72-a2aa238dad2e
+
+	measure 'Average Monthly Encounters' = DIVIDE ( [Total Encounters], [Reporting Months] )
+		lineageTag: c8e4f657-cd83-4820-bdfb-f4ea4adbf8fd
+
+	measure 'Encounters per Hospital' = DIVIDE ( [Total Encounters], [Total Hospitals] )
+		lineageTag: 9a5582f7-c30b-4093-b13e-39d1db49d306
+
+	measure 'Scheduled Appointments' = SUM ( FactPatientDaily[ScheduledAppointments] )
+		lineageTag: f53030b9-c09f-4b5e-90bd-c8a1578f3f18
+
+	measure 'No-Show Appointments' = SUM ( FactPatientDaily[NoShowAppointments] )
+		lineageTag: f5ce83e4-2e2d-49b0-b1a0-576c3378c04d
+
+	measure 'Appointment No-Show Rate %' = DIVIDE ( [No-Show Appointments], [Scheduled Appointments] )
+		formatString: 0.0%
+		lineageTag: dea1063a-0531-4773-872e-48947facd58f
+
+	measure 'Total LOS Days' = SUM ( FactPatientDaily[TotalLengthOfStayDays] )
+		lineageTag: 64bee92f-5c97-475c-8726-5ec91adcc1d4
+
+	measure 'Eligible LOS Discharges' = SUM ( FactPatientDaily[EligibleLOSDischarges] )
+		lineageTag: af83ff2d-81eb-4b9c-b594-fd604e432f2b
+
+	measure 'Average Length of Stay' = DIVIDE ( [Total LOS Days], [Eligible LOS Discharges] )
+		formatString: 0.0" d"
+		lineageTag: 6b31f7ed-bb9c-4c2f-981e-4bee62e732ed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total DRG Weight' = SUM ( FactPatientDaily[DRGWeightSum] )
+		lineageTag: 5bf351be-3f07-48ba-93df-c311f4f6c15b
+
+	measure 'Eligible DRG Discharges' = SUM ( FactPatientDaily[CMIEligibleDischarges] )
+		lineageTag: 827c1fcd-0ba5-43d2-b2bb-5e0890e1c935
+
+	measure 'Case Mix Index' = DIVIDE ( [Total DRG Weight], [Eligible DRG Discharges] )
+		formatString: 0.00
+		lineageTag: d93817b8-3a21-4cad-99d8-ac6e827701da
+
+	measure 'Clinical Average Daily Census' = DIVIDE ( [Clinical Patient Days], [Reporting Days] )
+		lineageTag: 4cf7aa89-9a9a-4620-b732-f4dd5016f78b
+
+	measure 'ED Visit Count' = [ED Visits]
+		lineageTag: 8fc4f79d-b5b6-4cb5-9ddd-7760f998e4c2
+
+	measure 'ED Admissions' = SUM ( FactPatientDaily[EDAdmittedCount] )
+		lineageTag: 558cbc20-1f92-45ee-8e20-f9bdcd46cd1f
+
+	measure 'ED Admission Rate %' = DIVIDE ( [ED Admissions], [ED Visit Count] )
+		formatString: 0.0%
+		lineageTag: f28793fb-0ff2-4deb-b408-cfd5d17e7d42
+
+	measure 'Average Door-to-Provider Minutes' = DIVIDE ( SUM ( FactPatientDaily[TotalEDWaitMinutes] ), SUM ( FactPatientDaily[EDWaitEligibleCount] ) )
+		formatString: 0.0" min"
+		lineageTag: f54873df-377c-4f4b-b83e-4dc680d0cfe4
+
+	measure 'Average ED Boarding Minutes' = DIVIDE ( SUM ( FactPatientDaily[TotalBoardingMinutes] ), SUM ( FactPatientDaily[BoardedPatientCount] ) )
+		lineageTag: 5b83af31-f771-408e-bd1e-df3489efbb12
+
+	measure 'Average ED Boarding Hours' = [Average ED Boarding Minutes] / 60
+		formatString: 0.0" h"
+		lineageTag: 9b36dec7-1d82-43d5-b2c2-84860b45b595
+
+	measure 'Left Without Being Seen' = SUM ( FactPatientDaily[LWBSCount] )
+		lineageTag: 99472eb5-3fd4-470d-a666-854369a00978
+
+	measure 'LWBS Rate %' = DIVIDE ( [Left Without Being Seen], [ED Visit Count] )
+		formatString: 0.0%
+		lineageTag: e0cde098-dab5-4cee-a640-cfea295ce16c
+
+	measure 'ED Visits per Reporting Day' = DIVIDE ( [ED Visit Count], [Reporting Days] )
+		lineageTag: fb998639-f17d-4906-be26-191e651dd832
+
+	measure 'Eligible Index Discharges' = SUM ( FactQualityDaily[EligibleReadmissionDischarges] )
+		lineageTag: 9491bea0-38af-4d78-bf9b-e6815d83bf3a
+
+	measure 'Readmitted Index Discharges' = SUM ( FactQualityDaily[ReadmissionCount] )
+		lineageTag: fb2f0614-3803-464f-ae4c-89edb0b5073e
+
+	measure '30-Day Readmission Rate %' = DIVIDE ( [Readmitted Index Discharges], [Eligible Index Discharges] )
+		formatString: 0.0%
+		lineageTag: a8ba2951-2010-4660-badc-fdfaba3ff5e7
+
+	measure 'Index Discharges Without Readmission' = [Eligible Index Discharges] - [Readmitted Index Discharges]
+		lineageTag: d6a6f2b4-104a-4354-b0fa-3185caf3bda3
+
+	measure 'Eligible Mortality Discharges' = SUM ( FactQualityDaily[EligibleMortalityDischarges] )
+		lineageTag: a44e26f0-88c5-499d-b632-3a79183a013d
+
+	measure 'Inpatient Deaths' = SUM ( FactQualityDaily[InpatientDeaths] )
+		lineageTag: 4c29f220-f2b6-453c-afaa-1a72a2350ddf
+
+	measure 'Inpatient Mortality Rate %' = DIVIDE ( [Inpatient Deaths], [Eligible Mortality Discharges] )
+		formatString: 0.0%
+		lineageTag: 794e3cff-b663-427c-88dd-ccb541c24592
+
+	measure 'Patient Falls' = SUM ( FactQualityDaily[PatientFalls] )
+		lineageTag: e1ab1520-4b24-4e1b-a634-5b31ed3c3c59
+
+	measure 'Falls per 1,000 Patient Days' = DIVIDE ( [Patient Falls] * 1000, [Clinical Patient Days] )
+		formatString: 0.0
+		lineageTag: a3374af5-a0bb-4ff6-b1fd-8d6067ec6b0e
+
+	measure 'Central Line Days' = SUM ( FactQualityDaily[CentralLineDays] )
+		lineageTag: cfe9b44e-bc7e-4e48-95f2-8ca14f049d90
+
+	measure 'CLABSI Events' = SUM ( FactQualityDaily[CLABSIEvents] )
+		lineageTag: 614d8f5f-c560-49e6-a444-18f51f3af5a6
+
+	measure 'CLABSI Rate per 1,000 Line Days' = DIVIDE ( [CLABSI Events] * 1000, [Central Line Days] )
+		formatString: 0.00
+		lineageTag: e8342ceb-170a-4708-afad-85fad086aa8d
+
+	measure 'Urinary Catheter Days' = SUM ( FactQualityDaily[CatheterDays] )
+		lineageTag: d3b462bc-a8a6-4382-93ac-22265e22db78
+
+	measure 'CAUTI Events' = SUM ( FactQualityDaily[CAUTIEvents] )
+		lineageTag: e2cc5828-040d-4d14-9257-bf657d417f89
+
+	measure 'CAUTI Rate per 1,000 Catheter Days' = DIVIDE ( [CAUTI Events] * 1000, [Urinary Catheter Days] )
+		formatString: 0.00
+		lineageTag: 2212852a-4095-4ed0-a16d-efbe2ed344f6
+
+	measure 'Central Line Utilization Ratio' = DIVIDE ( [Central Line Days], [Clinical Patient Days] )
+		lineageTag: 94077a2c-4535-4dfe-9ecf-b6a6dc2f6398
+
+	measure 'Catheter Utilization Ratio' = DIVIDE ( [Urinary Catheter Days], [Clinical Patient Days] )
+		lineageTag: 9e84b9fa-9b7f-4ed4-88b9-05593442a01c
+
+	measure 'Eligible SSI Procedures' = SUM ( FactQualityDaily[EligibleProcedures] )
+		lineageTag: 30f37be8-1e08-4e37-80ae-49e40378a181
+
+	measure 'Surgical Site Infections' = SUM ( FactQualityDaily[SurgicalSiteInfections] )
+		lineageTag: 59f186fd-f64a-43c6-8053-ad9f3919f4b9
+
+	measure 'Surgical Site Infection Rate %' = DIVIDE ( [Surgical Site Infections], [Eligible SSI Procedures] )
+		lineageTag: edf8fd6d-5ac4-4fca-924b-b2f4bdf4cc3b
+
+	measure 'Medication Administrations' = SUM ( FactQualityDaily[MedicationAdministrations] )
+		lineageTag: ba378960-056f-4c30-afae-d49cd1bd7f11
+
+	measure 'Medication Errors' = SUM ( FactQualityDaily[MedicationErrors] )
+		lineageTag: f4dd37e8-5a0d-4487-916d-a73f80bb88d1
+
+	measure 'Medication Errors per 1,000 Administrations' = DIVIDE ( [Medication Errors] * 1000, [Medication Administrations] )
+		lineageTag: c4a2cee0-3fa2-44d2-a3d4-dbad16092007
+
+	measure 'Medication Error Rate %' = DIVIDE ( [Medication Errors], [Medication Administrations] )
+		lineageTag: 4cce34ef-8b08-4e68-8bcd-cba2724a8702
+
+	measure 'Eligible Sepsis Cases' = SUM ( FactQualityDaily[SepsisEligibleCases] )
+		lineageTag: 1ed35e20-1c9c-4675-b48c-5cc6f4e1c942
+
+	measure 'Compliant Sepsis Cases' = SUM ( FactQualityDaily[SepsisCompliantCases] )
+		lineageTag: 8a610f6b-a8a3-48e5-ab32-cbf1f706252e
+
+	measure 'Sepsis Compliance Rate %' = DIVIDE ( [Compliant Sepsis Cases], [Eligible Sepsis Cases] )
+		lineageTag: 3fab303e-bc18-4fc0-ae4b-4edc011d2b8f
+
+	measure 'Non-Compliant Sepsis Cases' = [Eligible Sepsis Cases] - [Compliant Sepsis Cases]
+		lineageTag: 524b1ce9-0ac1-4cc4-b2d5-c79c31996ac7
+
+	measure 'Survey Invitations' = SUM ( FactQualityDaily[SurveyInvitations] )
+		lineageTag: 089321d8-a7d4-48c3-8ea9-ee18072d563f
+
+	measure 'Survey Responses' = SUM ( FactQualityDaily[SurveyResponses] )
+		lineageTag: f64b43b1-e195-4afa-9696-3ecc6831e21d
+
+	measure 'Survey Response Rate %' = DIVIDE ( [Survey Responses], [Survey Invitations] )
+		lineageTag: ad3e656a-b666-4e50-a682-379a74b0d768
+
+	measure 'Eligible Survey Answers' = SUM ( FactQualityDaily[EligibleSurveyAnswers] )
+		lineageTag: f76a5521-2414-44bf-ba8d-db0699f2af62
+
+	measure 'Positive Survey Responses' = SUM ( FactQualityDaily[TopBoxResponses] )
+		lineageTag: 73fc7921-0fa3-4c77-86a3-e56b0d6e369a
+
+	measure 'Positive Patient Experience %' = DIVIDE ( [Positive Survey Responses], [Eligible Survey Answers] )
+		formatString: 0.0%
+		lineageTag: 0612250b-e127-4073-a6f8-3f7f43a74eb0
+
+	measure 'Non-Positive Survey Answers' = [Eligible Survey Answers] - [Positive Survey Responses]
+		lineageTag: 2f6f7a94-316c-45dd-8409-92ce984b3a99
+
+	measure 'Opening Headcount' = CALCULATE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MIN ( DimDate[DateKey] ) )
+		lineageTag: 3005127d-8a92-4d61-856d-ab5804a83f32
+
+	measure 'Closing Headcount' = CALCULATE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: #,0
+		lineageTag: 65565062-9c26-4dc6-885f-5ce7dd6f6ee9
+
+	measure 'Average Headcount' = DIVIDE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), [Reporting Days] )
+		lineageTag: 71718e6f-2558-4f7f-9a46-70fdfe3f444a
+
+	measure 'Closing FTE' = CALCULATE ( SUM ( FactOperationsDaily[ContractedFTE] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: #,0
+		lineageTag: 51f1ec44-e1ae-481f-adbb-00fc0defd329
+
+	measure 'Headcount Change' = [Closing Headcount] - [Opening Headcount]
+		lineageTag: edd0a503-61f2-4dba-8972-61b99d1c2dc0
+
+	measure 'Headcount Growth %' = DIVIDE ( [Headcount Change], [Opening Headcount] )
+		lineageTag: 77f6a5e2-ffd7-4fe6-bfd4-a89e466ee456
+
+	measure 'Scheduled Staff Hours' = SUM ( FactOperationsDaily[ScheduledStaffHours] )
+		lineageTag: d0aaf918-81db-44ce-b93b-fdb5a2bbe4f2
+
+	measure 'Regular Worked Hours' = SUM ( FactOperationsDaily[RegularHours] )
+		lineageTag: 5f74d10a-0d4e-42a3-923a-69431bfcba44
+
+	measure 'Overtime Hours' = SUM ( FactOperationsDaily[OvertimeHours] )
+		lineageTag: a7ea804a-e192-4ba8-b475-000b16c5ef56
+
+	measure 'Actual Worked Hours' = [Regular Worked Hours] + [Overtime Hours]
+		lineageTag: a354f2ef-129f-49db-a828-e42c4e35a06c
+
+	measure 'Productive Nursing Hours' = SUM ( FactOperationsDaily[ProductiveNursingHours] )
+		lineageTag: 446caf79-31f1-44be-8746-fc66be481e05
+
+	measure 'Required Shifts' = SUM ( FactOperationsDaily[RequiredShifts] )
+		lineageTag: bbc6fdf3-989e-4cd5-bf33-8d05a5d2205b
+
+	measure 'Filled Shifts' = SUM ( FactOperationsDaily[FilledShifts] )
+		lineageTag: a88f34bb-89c6-4f69-be17-6054f0685fc8
+
+	measure 'Unfilled Shifts' = [Required Shifts] - [Filled Shifts]
+		lineageTag: f0560d01-0a68-47f4-b651-ff19e574a754
+
+	measure 'Overtime Rate %' = DIVIDE ( [Overtime Hours], [Actual Worked Hours] )
+		formatString: 0.0%
+		lineageTag: be4e7797-7647-44af-936d-217de729fa43
+
+	measure 'Shift Fill Rate %' = DIVIDE ( [Filled Shifts], [Required Shifts] )
+		formatString: 0.0%
+		lineageTag: 0975157b-3bf5-4864-a44c-f4cf5d43dfdb
+
+	measure 'Shift Shortage Rate %' = DIVIDE ( [Unfilled Shifts], [Required Shifts] )
+		lineageTag: 6fc5ea42-3f48-4835-8b35-bea71a0e1731
+
+	measure 'Worked vs Scheduled Hours' = [Actual Worked Hours] - [Scheduled Staff Hours]
+		lineageTag: 56384626-c10a-4c7a-983f-0e3a00effc78
+
+	measure 'Worked vs Scheduled Ratio %' = DIVIDE ( [Actual Worked Hours], [Scheduled Staff Hours] )
+		lineageTag: 0b18a6d9-c27d-40c3-8902-4db0df87afc6
+
+	measure 'Nursing Hours per Patient Day' = DIVIDE ( [Productive Nursing Hours], [Operations Patient Days] )
+		formatString: 0.0
+		lineageTag: 4bad2361-d6f7-4c2e-a01e-3e32d79cde50
+
+	measure 'Regular Labor Cost' = [Total Labor Cost] - [Agency Staff Cost] - [Overtime Labor Cost]
+		formatString: $#,0;($#,0);$0
+		lineageTag: bc1cdd94-d266-4ca5-8065-d82fde6a5de0
+
+	measure 'Agency Staff Cost' = SUM ( FactOperationsDaily[AgencyStaffCost] )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 094764b6-0291-4d51-9b97-3d88b4edc2b5
+
+	measure 'Overtime Labor Cost' = ( [Total Labor Cost] - [Agency Staff Cost] ) * [Overtime Rate %]
+		formatString: $#,0;($#,0);$0
+		lineageTag: 843e9717-2420-4ef4-b76d-c9157681f31f
+
+	measure 'Total Labor Cost' = SUM ( FactOperationsDaily[LaborCost] )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 88fb74cd-84f8-4596-8695-65589d9ab5ff
+
+	measure 'Agency Labor Cost %' = DIVIDE ( [Agency Staff Cost], [Total Labor Cost] )
+		formatString: 0.0%
+		lineageTag: 6cf0721a-52ce-4884-a003-82fff6305fcd
+
+	measure 'Overtime Labor Cost %' = DIVIDE ( [Overtime Labor Cost], [Total Labor Cost] )
+		lineageTag: 388bd8bb-8157-4166-958b-df04b5d20239
+
+	measure 'Labor Cost per Worked Hour' = DIVIDE ( [Total Labor Cost], [Actual Worked Hours] )
+		lineageTag: ca92980c-62db-4589-b282-713a22a3a5e7
+
+	measure 'Overtime Cost per Hour' = DIVIDE ( [Overtime Labor Cost], [Overtime Hours] )
+		lineageTag: 0a9f6920-c1d4-44d6-b5c5-ad7095e43c9c
+
+	measure 'Labor Cost per Patient Day' = DIVIDE ( [Total Labor Cost], [Operations Patient Days] )
+		lineageTag: 97900278-4a95-4bbd-ac8a-3d0c34f8a9ba
+
+	measure 'Labor Cost per Encounter' = DIVIDE ( [Total Labor Cost], [Total Encounters] )
+		lineageTag: 702030cd-1ce0-465d-ae83-27459ec10e66
+
+	measure 'Labor Cost per Average Employee' = DIVIDE ( [Total Labor Cost], [Average Headcount] )
+		lineageTag: 703c2b2f-3b69-429f-9a9a-4ed7feb49e87
+
+	measure 'Scheduled Surgeries' = SUM ( FactOperationsDaily[ScheduledSurgeries] )
+		lineageTag: 42b277f2-0b1f-4d1d-a6ad-927b5581fdb4
+
+	measure 'Completed Surgeries' = SUM ( FactOperationsDaily[CompletedSurgeries] )
+		formatString: #,0
+		lineageTag: 563feeaf-9ed4-419a-8264-fe348dd45c9c
+
+	measure 'Cancelled Surgeries' = SUM ( FactOperationsDaily[CancelledSurgeries] )
+		lineageTag: 2a561b79-64d0-4f1e-99c9-5f4da4057672
+
+	measure 'Surgery Completion Rate %' = DIVIDE ( [Completed Surgeries], [Scheduled Surgeries] )
+		lineageTag: 01c2aea9-54dc-466b-9027-44d8a1165468
+
+	measure 'Surgery Cancellation Rate %' = DIVIDE ( [Cancelled Surgeries], [Scheduled Surgeries] )
+		formatString: 0.0%
+		lineageTag: 6af0094f-7cff-4a38-9e61-5a94ffb12784
+
+	measure 'Average Daily Surgeries' = DIVIDE ( [Completed Surgeries], [Reporting Days] )
+		lineageTag: beacbab3-6cef-4eb5-8ab8-f210dba45c22
+
+	measure 'Average Monthly Surgeries' = DIVIDE ( [Completed Surgeries], [Reporting Months] )
+		lineageTag: 725ddbe8-4d3a-4ef4-85fe-99ef02d5e1af
+
+	measure 'Surgical Revenue' = SUM ( FactOperationsDaily[SurgicalRevenue] )
+		lineageTag: 59d312dd-22e4-4c1b-afe2-4c23a5f72ea2
+
+	measure 'Surgical Cost' = SUM ( FactOperationsDaily[SurgicalCost] )
+		lineageTag: 9c4d9b5a-470c-4fe2-a174-870f47ad74c8
+
+	measure 'Surgical Profit' = [Surgical Revenue] - [Surgical Cost]
+		lineageTag: b5e43e90-92a6-4604-88db-8fe0a0dd0fcb
+
+	measure 'Surgical Profit Margin %' = DIVIDE ( [Surgical Profit], [Surgical Revenue] )
+		lineageTag: dc45cb00-c4c4-47dd-8fd5-4d647402fa9a
+
+	measure 'Revenue per Surgical Case' = DIVIDE ( [Surgical Revenue], [Completed Surgeries] )
+		lineageTag: c4833d09-18f3-413d-bc86-02f972adf8e3
+
+	measure 'Cost per Surgical Case' = DIVIDE ( [Surgical Cost], [Completed Surgeries] )
+		lineageTag: 695085c5-5fa9-418e-a640-d7f1f6b409f5
+
+	measure 'Profit per Surgical Case' = DIVIDE ( [Surgical Profit], [Completed Surgeries] )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 9ccc9a48-59ee-4874-82d9-f3ac7f017e0f
+
+	measure 'OR Available Minutes' = SUM ( FactOperationsDaily[ORAvailableMinutes] )
+		lineageTag: 05c50a66-a1e8-4925-a9b4-f108488881b6
+
+	measure 'OR Occupied Minutes' = SUM ( FactOperationsDaily[ORUtilizedMinutes] )
+		lineageTag: b74f6ca8-fd10-430d-ae14-dc247d7287d1
+
+	measure 'OR Available Hours' = [OR Available Minutes] / 60
+		lineageTag: 97f6aa31-50b2-4622-980e-93a9c032e4aa
+
+	measure 'OR Occupied Hours' = [OR Occupied Minutes] / 60
+		lineageTag: 20fc97d1-367c-4d00-9358-44a344c00a42
+
+	measure 'OR Idle Minutes' = [OR Available Minutes] - [OR Occupied Minutes]
+		lineageTag: a35c2ee6-760e-49a5-bc02-e0e52cc4a618
+
+	measure 'OR Idle Hours' = [OR Idle Minutes] / 60
+		lineageTag: 6d396dbd-025e-46d8-ae75-1c255b9c459d
+
+	measure 'OR Utilization %' = DIVIDE ( [OR Occupied Minutes], [OR Available Minutes] )
+		formatString: 0.0%
+		lineageTag: aa0885de-956c-4cd7-9b27-8d88c2e35aae
+
+	measure 'OR Idle Rate %' = DIVIDE ( [OR Idle Minutes], [OR Available Minutes] )
+		lineageTag: 738882e2-ede9-4ca2-98c1-d2722ec6a8ed
+
+	measure 'First Cases Scheduled' = SUM ( FactOperationsDaily[FirstCaseCount] )
+		lineageTag: bd894510-313f-4eba-be40-547013d8fc68
+
+	measure 'First Cases On Time' = SUM ( FactOperationsDaily[OnTimeFirstCases] )
+		lineageTag: 94fd0901-10e2-4b25-bb54-be38250fcc39
+
+	measure 'First Cases Delayed' = [First Cases Scheduled] - [First Cases On Time]
+		lineageTag: 858855a7-4d77-4ae4-81ba-320c66d2b0a2
+
+	measure 'First Case On-Time Start %' = DIVIDE ( [First Cases On Time], [First Cases Scheduled] )
+		formatString: 0.0%
+		lineageTag: c41c7a78-d145-4fb7-87be-d1e3f2b22908
+
+	measure 'First Case Delay Rate %' = DIVIDE ( [First Cases Delayed], [First Cases Scheduled] )
+		lineageTag: d8ae6b98-f87f-4208-a791-d5875f060692
+
+	measure 'OR Turnover Total Minutes' = SUM ( FactOperationsDaily[ORTurnoverMinutes] )
+		lineageTag: c9b0b791-eeb7-492e-aa2e-5ce446f47157
+
+	measure 'OR Turnover Count' = SUM ( FactOperationsDaily[ORTurnoverCount] )
+		lineageTag: 94116d77-c038-4400-a831-1771cda8f976
+
+	measure 'Average OR Turnover Minutes' = DIVIDE ( [OR Turnover Total Minutes], [OR Turnover Count] )
+		formatString: 0" min"
+		lineageTag: 69184fdd-e4b5-428b-ba8b-c4c66547b41c
+
+	measure 'Bed Occupancy Rate %' = DIVIDE ( [Occupied Bed Hours], [In-Service Bed Hours] )
+		formatString: 0.0%
+		lineageTag: 388f7d08-a4ac-4525-8a2f-77119f57d062
+
+	measure 'Unoccupied Bed Rate %' = DIVIDE ( [Unoccupied In-Service Bed Hours], [In-Service Bed Hours] )
+		lineageTag: 7d1f7a09-7a5b-4666-b800-ebcf846c6114
+
+	measure 'Staffed Capacity Rate %' = DIVIDE ( [Staffed Bed Days], [Licensed Bed Days] )
+		lineageTag: 792002d6-730f-4268-83ac-4da6d18f0750
+
+	measure 'In-Service Capacity Rate %' = DIVIDE ( [In-Service Bed Days], [Licensed Bed Days] )
+		lineageTag: ba6f16e1-2242-4d67-89ed-ead3505a5a6a
+
+	measure 'Average Licensed Beds' = DIVIDE ( [Licensed Bed Days], [Reporting Days] )
+		lineageTag: 734cc5ad-9627-459f-8444-011ac020136b
+
+	measure 'Average Staffed Beds' = DIVIDE ( [Staffed Bed Days], [Reporting Days] )
+		lineageTag: 88b8c1b4-ccf6-4f87-9a32-c3ed707bbb5c
+
+	measure 'Average In-Service Beds' = DIVIDE ( [In-Service Bed Hours], [Reporting Hours] )
+		formatString: #,0
+		lineageTag: 49d34b20-1e7b-464c-b335-2e0ff47f9130
+
+	measure 'Average Occupied Beds' = DIVIDE ( [Occupied Bed Hours], [Reporting Hours] )
+		formatString: #,0
+		lineageTag: a3cca340-2a0c-4946-b414-857939666f45
+
+	measure 'Closing In-Service Beds' = CALCULATE ( SUM ( FactOperationsDaily[InServiceBedHours] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) ) / 24
+		formatString: #,0
+		lineageTag: 3e3a624c-2570-47d1-bf07-9d2da80c65ff
+
+	measure 'Closing Occupied Beds' = CALCULATE ( SUM ( FactOperationsDaily[OccupiedBeds] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: #,0
+		lineageTag: 0e2defd3-569a-4346-a493-e718941e18c4
+
+	measure 'Closing Available Beds' = CALCULATE ( SUM ( FactOperationsDaily[AvailableBeds] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: #,0
+		lineageTag: f36177fe-2bd2-41f6-85ad-1adcdc7b8786
+
+	measure 'Closing Bed Occupancy %' = DIVIDE ( [Closing Occupied Beds], [Closing In-Service Beds] )
+		lineageTag: 1dedd74a-c2c0-4a19-b060-335cefb0deba
+
+	measure 'Average Daily Census' = DIVIDE ( [Operations Patient Days], [Reporting Days] )
+		formatString: #,0
+		lineageTag: 4e7d0f7f-8422-46b1-9d2c-44e28705fd97
+
+	measure 'Department Discharges' = SUM ( FactOperationsDaily[EligibleDischarges] )
+		lineageTag: e86f1101-271a-4131-9538-b35114283513
+
+	measure 'Bed Turnover Rate' = DIVIDE ( [Department Discharges], [Average In-Service Beds] )
+		lineageTag: 958d002d-f618-409e-b1cf-bb06584c659c
+
+	measure 'Eligible Delayed Discharges' = SUM ( FactOperationsDaily[EligibleDischarges] )
+		lineageTag: d982c5d8-502b-4a3d-88d4-5dc63ebfbe49
+
+	measure 'Delayed Discharges' = SUM ( FactOperationsDaily[DelayedDischarges] )
+		lineageTag: 21d056cd-6b68-482c-adda-2eafc99c158c
+
+	measure 'Delayed Discharge Rate %' = DIVIDE ( [Delayed Discharges], [Eligible Delayed Discharges] )
+		formatString: 0.0%
+		lineageTag: 6c968764-ceef-47a2-8940-55a530824a2e
+
+	measure 'Bed Turnaround Total Minutes' = SUM ( FactOperationsDaily[BedTurnaroundMinutes] )
+		lineageTag: 14d12308-0140-4c35-9483-3b43c4c1cfaf
+
+	measure 'Bed Turnaround Count' = SUM ( FactOperationsDaily[BedTurnaroundCount] )
+		lineageTag: b8681db2-fd6d-4eb4-a4af-2865a87442a9
+
+	measure 'Average Bed Turnaround Minutes' = DIVIDE ( [Bed Turnaround Total Minutes], [Bed Turnaround Count] )
+		formatString: 0" min"
+		lineageTag: adb7ab28-0066-466f-9e69-3c43178d6e41
+
+	measure 'Opening Inventory Value' = CALCULATE ( SUM ( FactSupplyChainDaily[OpeningInventoryValue] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MIN ( DimDate[DateKey] ) )
+		lineageTag: 1de3e649-0720-48a7-a108-a560f637ba77
+
+	measure 'Closing Inventory Value' = CALCULATE ( SUM ( FactSupplyChainDaily[ClosingInventoryValue] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 26eaeaea-98be-44f5-adf4-c25d9d576696
+
+	measure 'Average Inventory Value' = DIVIDE ( [Opening Inventory Value] + [Closing Inventory Value], 2 )
+		lineageTag: 48f1febc-a030-4866-8614-a6562d005f9d
+
+	measure 'Purchase Amount' = SUM ( FactSupplyChainDaily[PurchaseAmount] )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 05060e91-9a50-42a3-a317-d588e1d333bf
+
+	measure 'Inventory Consumption Cost' = SUM ( FactSupplyChainDaily[ConsumptionCost] )
+		lineageTag: e2b276d2-1363-4aa4-b710-88f5d8243e09
+
+	measure 'Wastage Value' = SUM ( FactSupplyChainDaily[WastageValue] )
+		lineageTag: cba17112-322b-41d2-a222-761606b2aaa4
+
+	measure 'Expired Inventory Value' = SUM ( FactSupplyChainDaily[ExpiredInventoryValue] )
+		lineageTag: 0b473bca-58c1-449b-9f9d-5427f7960f1f
+
+	measure 'Near-Expiry Inventory Value' = CALCULATE ( SUM ( FactSupplyChainDaily[NearExpiryInventoryValue] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = MAX ( DimDate[DateKey] ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 46d9e50c-7395-4756-a6ce-ada38d2e1a43
+
+	measure 'Inventory Value Movement' = [Closing Inventory Value] - [Opening Inventory Value]
+		lineageTag: 2d83cd4e-54b8-4d21-bdd7-a290d58a0f2b
+
+	measure 'Inventory Value Growth %' = DIVIDE ( [Inventory Value Movement], [Opening Inventory Value] )
+		lineageTag: 1a5d57d0-fa5f-4377-b3c4-b893c885f297
+
+	measure 'Inventory Turnover' = DIVIDE ( [Inventory Consumption Cost], [Average Inventory Value] ) * DIVIDE ( 365, [Reporting Days] )
+		formatString: 0.0"×"
+		lineageTag: 0d42fbe3-5d2e-4271-86bc-53af0b6d4e81
+
+	measure 'Average Daily Consumption Cost' = DIVIDE ( [Inventory Consumption Cost], [Reporting Days] )
+		lineageTag: 63a2d70c-c3f3-4e5a-a4d6-8c0c37a02b46
+
+	measure 'Days Inventory on Hand' = DIVIDE ( [Average Inventory Value], [Average Daily Consumption Cost] )
+		lineageTag: f3577c61-7d6e-4187-9994-b40ced7dcb94
+
+	measure 'Near-Expiry Inventory %' = DIVIDE ( [Near-Expiry Inventory Value], [Closing Inventory Value] )
+		formatString: 0.0%
+		lineageTag: cf0ab7e9-9546-4079-89b3-db12f46cb8d6
+
+	measure 'Stockout SKU Days' = SUM ( FactSupplyChainDaily[StockoutSKUDays] )
+		lineageTag: 3a1617cb-d43e-4075-9bba-fe3215508e6a
+
+	measure 'Monitored SKU Days' = SUM ( FactSupplyChainDaily[EligibleSKUDays] )
+		lineageTag: 5d29e4e0-a8c9-4254-a84b-7c4f2b6781f3
+
+	measure 'Available SKU Days' = [Monitored SKU Days] - [Stockout SKU Days]
+		lineageTag: 397488f0-8691-47bb-866b-3f46c407e60c
+
+	measure 'Stockout Rate %' = DIVIDE ( [Stockout SKU Days], [Monitored SKU Days] )
+		formatString: 0.0%
+		lineageTag: 9a86cece-fa8c-4c2a-bbbb-1efa83c33eb6
+
+	measure 'Stock Availability Rate %' = DIVIDE ( [Available SKU Days], [Monitored SKU Days] )
+		lineageTag: b78c39be-9d3d-49fa-9336-f70dd4ab3a27
+
+	measure 'Medication Consumption Cost' = CALCULATE ( [Inventory Consumption Cost], KEEPFILTERS ( DimProductCategory[CategoryGroup] = "Pharmacy" ) )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 58174335-7164-48f5-8f95-d7220f1d6bad
+
+	measure 'Pharmacy Cost per Encounter' = DIVIDE ( [Medication Consumption Cost], [Total Encounters] )
+		lineageTag: f8840fa1-d29b-40b3-9a0f-eb972d183e2a
+
+	measure 'Pharmacy Consumption Cost %' = DIVIDE ( [Medication Consumption Cost], [Inventory Consumption Cost] )
+		lineageTag: bf3c76df-1f69-4a61-bab6-29b839251ad9
+
+	measure 'Pharmacy Cost to Revenue %' = DIVIDE ( [Medication Consumption Cost], [Operating Revenue] )
+		lineageTag: eebd6777-178e-4314-a154-d9908cd67e37
+
+	measure 'Purchase Orders Due' = SUM ( FactSupplyChainDaily[PurchaseOrderCount] )
+		lineageTag: fab187b4-41f0-435b-92ea-3df171fb8146
+
+	measure 'Purchase Orders On Time' = SUM ( FactSupplyChainDaily[OnTimeDeliveryCount] )
+		lineageTag: 3b51a885-4edc-4dd8-98e9-29c33dc66d9b
+
+	measure 'Purchase Orders Not On Time' = [Purchase Orders Due] - [Purchase Orders On Time]
+		lineageTag: c3e82869-da93-4b44-8bdf-79da2840b5b6
+
+	measure 'Supplier On-Time Delivery %' = DIVIDE ( [Purchase Orders On Time], SUM ( FactSupplyChainDaily[EligibleDeliveryCount] ) )
+		formatString: 0.0%
+		lineageTag: 3108d4da-b633-4699-867c-516e730b3645
+
+	measure 'Supplier Not-On-Time Delivery %' = DIVIDE ( [Purchase Orders Not On Time], [Purchase Orders Due] )
+		lineageTag: b2c9a9e6-d1c7-4f58-aa6d-a91dd7dca603
+
+	measure 'Supplier Quantity Fill Rate %' = DIVIDE ( SUM ( FactSupplyChainDaily[EligibleDeliveryCount] ), SUM ( FactSupplyChainDaily[OnTimeDeliveryCount] ) )
+		lineageTag: 089b69ac-a933-4b2d-a5a7-ad440d978d9c
+
+	measure 'Average Purchase Unit Price' = DIVIDE ( [Purchase Amount], [Purchase Orders Due] )
+		lineageTag: 23e1660e-6c9a-4940-8c2c-73a5bc785035
+
+	measure 'Average Standard Unit Price' = DIVIDE ( [Purchase Amount] - [Purchase Price Variance], [Purchase Orders Due] )
+		lineageTag: 565beb37-13a0-4ba0-bb7a-75cb64ab90cc
+
+	measure 'Purchase Price Variance' = SUM ( FactSupplyChainDaily[PurchasePriceVariance] )
+		formatString: $#,0;($#,0);$0
+		lineageTag: 1e7937b8-2076-4e52-8a2f-9823c26fc8d7
+
+	measure 'Purchase Price Variance %' = DIVIDE ( [Purchase Price Variance], [Purchase Amount] - [Purchase Price Variance] )
+		lineageTag: ff5fe70b-459c-46eb-99fb-208346956201
+
+	measure 'Purchase Spend per Reporting Month' = DIVIDE ( [Purchase Amount], [Reporting Months] )
+		lineageTag: c3c2b4a2-6df9-4454-ae4b-ddaca83fa1e2
+
+	measure 'Operating Revenue PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: d58e5fe2-efb8-4f54-8146-3ba23a5d48df
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue PM' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 30 && DimDate[DateKey] <= E - 30 )
+			RETURN CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: b3d81711-8032-4ffd-bf3d-65b153447a82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue YTD' =
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[Year] = MAX ( DimDate[Year] ) && DimDate[DateKey] <= E )
+			RETURN CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: beaa0c10-73c4-41dc-9db4-d54131620aeb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue PY YTD' =
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[Year] = MAX ( DimDate[Year] ) - 1 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 4dd52d81-58c2-4524-ae01-bc905f49e034
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue QTD' =
+			
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[Year] = MAX ( DimDate[Year] ) && DimDate[Quarter] = MAX ( DimDate[Quarter] ) && DimDate[DateKey] <= E )
+			RETURN CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 544e9de1-6530-4b6e-91ba-5afa4f968b57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue Rolling 90D' =
+			
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] > E - 90 && DimDate[DateKey] <= E )
+			RETURN IF ( COUNTROWS ( Win ) = 90, CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win ) )
+		lineageTag: c415817e-d4b6-4545-aad3-749b7e21115d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue Rolling 365D' =
+			
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] > E - 365 && DimDate[DateKey] <= E )
+			RETURN IF ( COUNTROWS ( Win ) = 365, CALCULATE ( [Operating Revenue], REMOVEFILTERS ( DimDate ), Win ) )
+		lineageTag: 606151bf-9982-46d9-aed8-f0590a725330
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Patient Service Revenue PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Net Patient Service Revenue], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 13813aaa-eaec-4c55-a32d-c855198334b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Expenses PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating Expenses], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: e0665087-6d1a-4078-9dad-b0a72a10af54
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Income PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating Income], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: a54e33f3-2d33-4486-8658-1b939bd60079
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating EBITDA Proxy PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating EBITDA Proxy], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 09ec9fdc-3c84-4af8-a1ea-4ef5226a49dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Labor and Benefits Expense PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Labor and Benefits Expense], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: e739989e-01fd-43dc-a61d-24ec9d3fc09f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Encounters PY' =
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Total Encounters], REMOVEFILTERS ( DimDate ), Win )
+		formatString: 0
+		lineageTag: b9f38445-4828-4609-abfc-be7801d0e6f4
+
+	measure 'Inpatient Admissions PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Inpatient Admissions], REMOVEFILTERS ( DimDate ), Win )
+		formatString: 0
+		lineageTag: dd01dc10-8df6-4542-844a-5f051d15dda9
+
+	measure 'ED Visits PY' =
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [ED Visits], REMOVEFILTERS ( DimDate ), Win )
+		formatString: 0
+		lineageTag: b219f42c-7bf0-4f41-84c1-b4a036ceaf48
+
+	measure 'Patient Days PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operations Patient Days], REMOVEFILTERS ( DimDate ), Win )
+		formatString: 0
+		lineageTag: 96692d3f-4beb-495a-a183-97de0d096f40
+
+	measure 'Total Labor Cost PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Total Labor Cost], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 76aad86a-e5d7-4829-8983-4e68897e668f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overtime Hours PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Overtime Hours], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: ad212021-efe7-4ce2-8088-b0519355c010
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completed Surgeries PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Completed Surgeries], REMOVEFILTERS ( DimDate ), Win )
+		formatString: 0
+		lineageTag: 165b2bea-2837-421d-9cf2-1c4d0f7477fb
+
+	measure 'Gross Patient Charges PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Gross Patient Charges], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 7b2fbaf1-e291-47ea-93aa-8e2dff3e81dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Collections PY' =
+			
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Net Collections], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: e83b86d0-9243-4a52-8c66-17cbe6e71c6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Operating Revenue YoY %' = DIVIDE ( [Operating Revenue] - [Operating Revenue PY], [Operating Revenue PY] )
+		lineageTag: c721a84f-90b0-4e05-8c13-2b6a86b177dc
+
+	measure 'Operating Revenue MoM %' = DIVIDE ( [Operating Revenue] - [Operating Revenue PM], [Operating Revenue PM] )
+		lineageTag: 19bf7d2d-cb2d-4480-8b47-b4353619f61f
+
+	measure 'Operating Revenue YoY Variance' = [Operating Revenue] - [Operating Revenue PY]
+		lineageTag: 0b7fea43-d4d6-42f0-93be-eb19ebd29c30
+
+	measure 'Operating Margin YoY PP' =
+			VAR PYMargin = VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Operating Margin %], REMOVEFILTERS ( DimDate ), Win )
+			RETURN IF ( NOT ISBLANK ( PYMargin ), ( [Operating Margin %] - PYMargin ) * 100 )
+		lineageTag: a6f99125-ce13-4e57-9e02-47f284fd27ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Length of Stay PY' =
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Average Length of Stay], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: e779fe13-f3a2-4620-97cd-881d3489815b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Case Mix Index PY' =
+			VAR S = MIN ( DimDate[DateKey] )
+			VAR E = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] >= S - 364 && DimDate[DateKey] <= E - 364 )
+			RETURN CALCULATE ( [Case Mix Index], REMOVEFILTERS ( DimDate ), Win )
+		lineageTag: 7971c40a-dba9-4962-a302-8098bb901d89
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LOS YoY Change' = [Average Length of Stay] - [Average Length of Stay PY]
+		lineageTag: befc135c-2027-41d8-bf5a-1c369aca335a
+
+	measure 'CMI YoY Change' = [Case Mix Index] - [Case Mix Index PY]
+		lineageTag: 1cc90b1c-7ab8-4c2a-9d27-19bf724ac9b5
+
+	measure 'Closing A/R PY' =
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactRevenueCycleDaily[OutstandingAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+		lineageTag: ee9844d4-f2f1-4d70-b4cd-5c969a2edc77
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Closing A/R PM' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactRevenueCycleDaily[OutstandingAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 30 )
+		lineageTag: 6e0868b5-68b0-4650-be10-e23becc2e694
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Closing A/R YoY %' = DIVIDE ( [Closing A/R] - [Closing A/R PY], [Closing A/R PY] )
+		lineageTag: 58d684c4-ac88-41ec-bb38-5aabd415eab7
+
+	measure 'Closing A/R MoM %' = DIVIDE ( [Closing A/R] - [Closing A/R PM], [Closing A/R PM] )
+		lineageTag: 9296ff64-2114-4996-a39e-fd442cf5fa46
+
+	measure 'A/R Above 90 Days % PY' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] = K - 364 )
+			RETURN DIVIDE ( CALCULATE ( [A/R Above 90 Days], REMOVEFILTERS ( DimDate ), Win ), CALCULATE ( [Closing Billed A/R], REMOVEFILTERS ( DimDate ), Win ) )
+		lineageTag: 5f234833-6dc4-4c9e-98a7-1a32568f1601
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'A/R Above 90 Days % PM' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			VAR Win = FILTER ( ALL ( DimDate ), DimDate[DateKey] = K - 30 )
+			RETURN DIVIDE ( CALCULATE ( [A/R Above 90 Days], REMOVEFILTERS ( DimDate ), Win ), CALCULATE ( [Closing Billed A/R], REMOVEFILTERS ( DimDate ), Win ) )
+		lineageTag: 1129d15a-c1fb-4ded-8ade-cdac24bfff41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Days in A/R PY' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			VAR Rev = CALCULATE ( SUM ( FactRevenueCycleDaily[AllowedAmount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] > K - 364 - 90 && DimDate[DateKey] <= K - 364 )
+			VAR Days = CALCULATE ( [Reporting Days], REMOVEFILTERS ( DimDate ), DimDate[DateKey] > K - 364 - 90 && DimDate[DateKey] <= K - 364 )
+			VAR Closing = CALCULATE ( SUM ( FactRevenueCycleDaily[OutstandingAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+			RETURN DIVIDE ( Closing, DIVIDE ( Rev, Days ) )
+		lineageTag: 82034104-ae87-4368-83f0-53d6603d0ed1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Closing Headcount PY' =
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+		formatString: 0
+		lineageTag: 81517204-06e5-4cd3-97ad-0673c0746b78
+
+	measure 'Closing FTE PY' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactOperationsDaily[ContractedFTE] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+		lineageTag: e268d897-295f-4dc7-9db3-108416ad6aba
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Closing Inventory Value PY' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactSupplyChainDaily[ClosingInventoryValue] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+		lineageTag: d8409141-ff54-4da9-bb6a-d8e2815b9f37
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Near-Expiry Inventory Value PY' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			RETURN CALCULATE ( SUM ( FactSupplyChainDaily[NearExpiryInventoryValue] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 364 )
+		lineageTag: 6f1a83f1-18d8-4259-a230-382d8fc3bb21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Hospital Revenue Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Operating Revenue], , DESC, DENSE )
+		lineageTag: bd909b56-09ff-43d3-b75f-36ac6d218477
+
+	measure 'Hospital Profit Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Operating Income], , DESC, DENSE )
+		lineageTag: 58c9c01d-1e31-4e2b-889d-42a2bfe7aebb
+
+	measure 'Hospital Margin Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Operating Margin %], , DESC, DENSE )
+		lineageTag: 6e70b677-ff03-4bb7-b120-83490c120760
+
+	measure 'Hospital Denial Rate Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Initial Denial Rate %], , ASC, DENSE )
+		lineageTag: de7d8139-239c-4edb-affd-0750bcfc7d4f
+
+	measure 'Hospital A/R Days Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Net Days in A/R], , ASC, DENSE )
+		lineageTag: 4bacdb32-9843-4ce5-b546-9db62d4b9534
+
+	measure 'Hospital ED Wait Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Average Door-to-Provider Minutes], , ASC, DENSE )
+		lineageTag: b7d262b8-49ef-4a49-aeea-2b9886c7a02b
+
+	measure 'Hospital Overtime Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Overtime Rate %], , ASC, DENSE )
+		lineageTag: 800066a7-064e-4d42-87b4-a789d720a8d5
+
+	measure 'Hospital Surgery Volume Rank' = RANKX ( ALLSELECTED ( DimFacility[FacilityKey] ), [Completed Surgeries], , DESC, DENSE )
+		lineageTag: 31ff8992-e96a-412f-9268-1217e73360c9
+
+	measure 'Payer Revenue Rank' = RANKX ( ALLSELECTED ( DimPayer[PayerKey] ), [RCM Net Revenue], , DESC, DENSE )
+		lineageTag: dfb7c857-a517-4594-9f19-eda8d28dff06
+
+	measure 'Payer Denial Rank' = RANKX ( ALLSELECTED ( DimPayer[PayerKey] ), [Initial Denied Claims], , DESC, DENSE )
+		lineageTag: eaf9a147-2d12-4cd6-a074-59301b6dce94
+
+	measure 'Payer A/R Rank' = RANKX ( ALLSELECTED ( DimPayer[PayerKey] ), [Closing A/R], , DESC, DENSE )
+		lineageTag: 4fba77ee-596b-400b-8424-4fe56ef1f942
+
+	measure 'Product Category Inventory Contribution %' = DIVIDE ( [Closing Inventory Value], CALCULATE ( [Closing Inventory Value], ALLSELECTED ( DimProductCategory[ProductCategoryKey] ) ) )
+		lineageTag: 17f2463c-8ac0-4017-9b59-f20e6554d64e
+
+	measure 'Hospital Revenue Contribution %' = DIVIDE ( [Operating Revenue], CALCULATE ( [Operating Revenue], ALLSELECTED ( DimFacility[FacilityKey] ) ) )
+		lineageTag: 530137c0-2b3a-4e72-940b-adc19e89f496
+
+	measure 'Hospital Profit Contribution %' = DIVIDE ( [Operating Income], CALCULATE ( [Operating Income], ALLSELECTED ( DimFacility[FacilityKey] ) ) )
+		lineageTag: 17a6517a-687e-48c7-9168-b954293f4fef
+
+	measure 'Hospital Admission Contribution %' = DIVIDE ( [Inpatient Admissions], CALCULATE ( [Inpatient Admissions], ALLSELECTED ( DimFacility[FacilityKey] ) ) )
+		lineageTag: 38a5d42a-a34c-4e03-b356-82280c2ad2a1
+
+	measure 'Hospital Denial Contribution %' = DIVIDE ( [Initial Denied Claims], CALCULATE ( [Initial Denied Claims], ALLSELECTED ( DimFacility[FacilityKey] ) ) )
+		lineageTag: d6c5e26b-b6d5-41ce-8f45-c5e006112da9
+
+	measure 'Payer Revenue Mix %' = DIVIDE ( [RCM Net Revenue], CALCULATE ( [RCM Net Revenue], ALLSELECTED ( DimPayer[PayerKey] ) ) )
+		lineageTag: c36f5b73-cf59-43c5-940d-aaee1d5aaf70
+
+	measure 'Payer Denial Contribution %' = DIVIDE ( [Initial Denied Claims], CALCULATE ( [Initial Denied Claims], ALLSELECTED ( DimPayer[PayerKey] ) ) )
+		lineageTag: f50e4eb0-48ee-470b-8449-677c86211d21
+
+	measure 'Payer A/R Contribution %' = DIVIDE ( [Closing A/R], CALCULATE ( [Closing A/R], ALLSELECTED ( DimPayer[PayerKey] ) ) )
+		lineageTag: 8796e72c-5e76-4878-b8cd-a209a739cb57
+
+	measure 'Initial Denial Rate Target' = 0.05
+		formatString: 0.0%
+		lineageTag: dfefc35c-e9e5-426e-9d84-eed010075af2
+
+	measure 'Clean Claim Rate Target' = 0.95
+		lineageTag: 88719c21-138a-4d40-b927-4bdb6f923cc5
+
+	measure 'Net Collection Rate Target' = 0.97
+		lineageTag: 9ced7284-fd39-4160-bd05-69d7dbbf66da
+
+	measure 'Net AR Days Target' = 40
+		lineageTag: db2d5f24-f829-45ef-a295-86e1f9e2be4d
+
+	measure 'AR Above 90 Days Target' = 0.15
+		lineageTag: 05c9d20b-ca1e-4e35-924b-98158c0bcad5
+
+	measure 'Bed Occupancy Lower Target' = 0.75
+		lineageTag: 9f6101a6-9211-401d-81e8-e0aa0ffc4feb
+
+	measure 'Bed Occupancy Upper Target' = 0.85
+		lineageTag: 0284e3cc-5d52-47a3-9831-b2de85aa6165
+
+	measure 'ED Provider Wait Target' = 45
+		formatString: 0" min"
+		lineageTag: 630ebfec-a2dc-4dfb-89e7-f98c41fa61f8
+
+	measure 'LWBS Rate Target' = 0.02
+		lineageTag: 378f1259-7767-4954-a428-09e9e807bde8
+
+	measure 'Overtime Rate Target' = 0.08
+		formatString: 0.0%
+		lineageTag: 42d88a2b-fc74-4836-a13b-0be9fb264dab
+
+	measure 'OR Utilization Target' = 0.75
+		formatString: 0.0%
+		lineageTag: 271c2dee-107a-4491-8b00-d3f6dae44ca8
+
+	measure 'First Case On-Time Target' = 0.85
+		lineageTag: 52cb6e2f-af62-42e3-96c0-d14a95532a40
+
+	measure 'Surgery Cancellation Target' = 0.05
+		lineageTag: e5170fac-a118-4daf-a878-db84f600a580
+
+	measure 'Supplier On-Time Delivery Target' = 0.95
+		lineageTag: d5bd1f3c-df9e-4b14-97d3-3f06321a11fa
+
+	measure 'Operating Revenue Target' = [Budget Operating Revenue]
+		lineageTag: d04c31c6-291b-4429-afbd-2fee974c73de
+
+	measure 'Operating Income Target' = [Budget Operating Income]
+		lineageTag: 9ebc4d08-ddd5-4274-bcca-ec3d917638c2
+
+	measure 'Operating Margin Target' = [Budget Operating Margin %]
+		lineageTag: b098e2b1-2f1a-47cc-b80b-7838d8b55dc6
+
+	measure 'Operating Expense Target' = [Budget Operating Expenses]
+		lineageTag: bafe6c93-1314-4835-9bf1-b856a88b7997
+
+	measure 'Denial Target Variance PP' = ( [Initial Denial Rate Target] - [Initial Denial Rate %] ) * 100
+		lineageTag: bab3c503-8a82-4eca-bdfe-d28cb6a58738
+
+	measure 'Clean Claim Target Variance PP' = ( [Clean Claim Rate %] - [Clean Claim Rate Target] ) * 100
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		lineageTag: b5ba9955-a57d-4271-8197-ecd870bd6155
+
+	measure 'Collection Target Variance PP' = ( [Net Collection Rate %] - [Net Collection Rate Target] ) * 100
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		lineageTag: 266e2f3c-49c0-485b-81d7-0551b0c428d1
+
+	measure 'AR Days Target Variance' = [Net AR Days Target] - [Net Days in A/R]
+		lineageTag: 98c91cfa-587e-4a7c-a844-145171183232
+
+	measure 'Aged AR Target Variance PP' = ( [AR Above 90 Days Target] - [A/R Above 90 Days %] ) * 100
+		lineageTag: fcfd5a3a-0881-4022-a98d-ed1455430b05
+
+	measure 'Bed Occupancy Lower Gap PP' = ( [Bed Occupancy Rate %] - [Bed Occupancy Lower Target] ) * 100
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		lineageTag: 51e75696-e593-4dc4-a922-088e8d1911ab
+
+	measure 'Bed Occupancy Upper Gap PP' = ( [Bed Occupancy Upper Target] - [Bed Occupancy Rate %] ) * 100
+		lineageTag: 264bb869-7ff3-4e36-857a-68b20cb56c6d
+
+	measure 'ED Wait Target Variance' = [ED Provider Wait Target] - [Average Door-to-Provider Minutes]
+		lineageTag: b0228bce-88fb-4b7b-a774-ff6899a8ce38
+
+	measure 'LWBS Target Variance PP' = ( [LWBS Rate Target] - [LWBS Rate %] ) * 100
+		lineageTag: a9b2088d-7a91-4161-8df9-7b82e86a213a
+
+	measure 'Overtime Target Variance PP' = ( [Overtime Rate Target] - [Overtime Rate %] ) * 100
+		lineageTag: 60090fd7-8388-4648-beb2-99ee1afcf665
+
+	measure 'OR Utilization Target Variance PP' = ( [OR Utilization %] - [OR Utilization Target] ) * 100
+		lineageTag: a7a27ec9-412e-4f52-bcd9-99a1e06ff556
+
+	measure 'First Case Target Variance PP' = ( [First Case On-Time Start %] - [First Case On-Time Target] ) * 100
+		lineageTag: 4c331267-ab0a-4745-8ab5-4d88f813591a
+
+	measure 'Cancellation Target Variance PP' = ( [Surgery Cancellation Target] - [Surgery Cancellation Rate %] ) * 100
+		lineageTag: c9cd2066-0d81-40a7-bb35-230bb80617c8
+
+	measure 'Supplier Delivery Target Variance PP' = ( [Supplier On-Time Delivery %] - [Supplier On-Time Delivery Target] ) * 100
+		lineageTag: a547267c-6d6e-4048-b26c-34155f14869a
+
+	measure 'Denial Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Initial Denial Rate %] ), "No Data", [Initial Denial Rate %] <= [Initial Denial Rate Target], "On Target", "Above Target" )
+		lineageTag: b8d96e03-9205-40f5-b677-a0a12f9ba287
+
+	measure 'Collection Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Net Collection Rate %] ), "No Data", [Net Collection Rate %] >= [Net Collection Rate Target], "On Target", "Below Target" )
+		lineageTag: ccd047a1-a780-4ea7-8b49-1de808d1e3c0
+
+	measure 'Clean Claim Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Clean Claim Rate %] ), "No Data", [Clean Claim Rate %] >= [Clean Claim Rate Target], "On Target", "Below Target" )
+		lineageTag: 37c25fc4-0865-48f6-a52d-d2143d196b53
+
+	measure 'AR Days Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Net Days in A/R] ), "No Data", [Net Days in A/R] <= [Net AR Days Target], "On Target", "Above Target" )
+		lineageTag: 943a8f75-c308-4b8a-95de-e193c4f965c9
+
+	measure 'LWBS Performance Status' = SWITCH ( TRUE (), ISBLANK ( [LWBS Rate %] ), "No Data", [LWBS Rate %] <= [LWBS Rate Target], "On Target", "Above Target" )
+		lineageTag: 4619e9d8-8316-4a73-8194-d827161bad67
+
+	measure 'Overtime Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Overtime Rate %] ), "No Data", [Overtime Rate %] <= [Overtime Rate Target], "On Target", "Above Target" )
+		lineageTag: 6ffc2e8c-4a98-4611-b932-19da0b56b24f
+
+	measure 'ED Wait Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Average Door-to-Provider Minutes] ), "No Data", [Average Door-to-Provider Minutes] <= [ED Provider Wait Target], "On Target", "Above Target" )
+		lineageTag: 8918757c-10bc-4af1-a8f8-463a7008965a
+
+	measure 'OR Utilization Performance Status' = SWITCH ( TRUE (), ISBLANK ( [OR Utilization %] ), "No Data", [OR Utilization %] >= [OR Utilization Target], "On Target", "Below Target" )
+		lineageTag: 53d39cbd-6fb7-4728-90e4-435a396aa693
+
+	measure 'Cancellation Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Surgery Cancellation Rate %] ), "No Data", [Surgery Cancellation Rate %] <= [Surgery Cancellation Target], "On Target", "Above Target" )
+		lineageTag: 22f76c1c-9af0-460a-9d11-0f96c881c4e8
+
+	measure 'Supplier Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Supplier On-Time Delivery %] ), "No Data", [Supplier On-Time Delivery %] >= [Supplier On-Time Delivery Target], "On Target", "Below Target" )
+		lineageTag: 898bd297-bfe0-4908-a29f-ea206d632c92
+
+	measure 'Bed Occupancy Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Bed Occupancy Rate %] ), "No Data", [Bed Occupancy Rate %] < [Bed Occupancy Lower Target], "Low", [Bed Occupancy Rate %] > [Bed Occupancy Upper Target], "High", "Optimal" )
+		lineageTag: 2ad2701f-7129-46b6-b551-94678d789561
+
+	measure 'Revenue Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Revenue Budget Variance] ), "No Data", [Revenue Budget Variance] >= 0, "On Target", "Below Target" )
+		lineageTag: e9375cbd-af8e-470e-b559-7991a4984bf1
+
+	measure 'Income Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Income Budget Variance] ), "No Data", [Income Budget Variance] >= 0, "On Target", "Below Target" )
+		lineageTag: 6b8fccc9-b5ca-46f5-b41b-6557d40f93c4
+
+	measure 'Margin Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Margin Budget Variance PP] ), "No Data", [Margin Budget Variance PP] >= 0, "On Target", "Below Target" )
+		lineageTag: 245abdfd-d47a-4669-b5fd-cb6caf3ba0be
+
+	measure 'Expense Performance Status' = SWITCH ( TRUE (), ISBLANK ( [Expense Budget Variance] ), "No Data", [Expense Budget Variance] <= 0, "Within Budget", "Over Budget" )
+		lineageTag: 71964a64-f4ca-4de5-af13-28b79a500201
+
+	measure 'Hospitals Below Revenue Budget' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Revenue Budget Variance] ) && [Revenue Budget Variance] < 0 ) )
+		lineageTag: 18e48831-3d72-4268-a99b-b46dd2f1440c
+
+	measure 'Hospitals Below Income Budget' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Income Budget Variance] ) && [Income Budget Variance] < 0 ) )
+		lineageTag: 84d7f979-89e0-46cf-9a5f-e65c67f31abf
+
+	measure 'Loss-Making Hospitals' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Operating Income] ) && [Operating Income] < 0 ) )
+		lineageTag: a483f7e3-4ee3-4b53-8d98-f0c1b71a2fdc
+
+	measure 'Hospitals Above Expense Budget' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Expense Budget Variance] ) && [Expense Budget Variance] > 0 ) )
+		lineageTag: 0a7e6bdc-49f0-4c4d-95cc-c2c7aa1bd910
+
+	measure 'Hospitals Above Denial Target' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Initial Denial Rate %] ) && [Initial Denial Rate %] > [Initial Denial Rate Target] ) )
+		lineageTag: 38aebe9d-0fbd-4c36-ad99-f14a0c799a78
+
+	measure 'Hospitals Below Collection Target' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Net Collection Rate %] ) && [Net Collection Rate %] < [Net Collection Rate Target] ) )
+		lineageTag: 2c340009-e6ef-42fe-a7ac-b6633d55652f
+
+	measure 'Hospitals Above AR Days Target' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Net Days in A/R] ) && [Net Days in A/R] > [Net AR Days Target] ) )
+		lineageTag: addb73be-ebf2-4f08-8c41-3f9e68d17236
+
+	measure 'Hospitals Above Aged AR Target' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [A/R Above 90 Days %] ) && [A/R Above 90 Days %] > [AR Above 90 Days Target] ) )
+		lineageTag: 512d3f1b-10f1-4876-9eae-c7c0282de0b7
+
+	measure 'Hospitals With High Occupancy' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Bed Occupancy Rate %] ) && [Bed Occupancy Rate %] > [Bed Occupancy Upper Target] ) )
+		lineageTag: 2fb2bbd8-efb5-47c2-b950-ac4c5fb9b8b7
+
+	measure 'Hospitals With Low Occupancy' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Bed Occupancy Rate %] ) && [Bed Occupancy Rate %] < [Bed Occupancy Lower Target] ) )
+		lineageTag: 1e6d9428-5749-4e71-b214-bbdd5bac4ce9
+
+	measure 'Hospitals With High ED Wait' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Average Door-to-Provider Minutes] ) && [Average Door-to-Provider Minutes] > [ED Provider Wait Target] ) )
+		lineageTag: 7d09834f-4e19-45d3-9e5a-6088c2889591
+
+	measure 'Hospitals With High LWBS' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [LWBS Rate %] ) && [LWBS Rate %] > [LWBS Rate Target] ) )
+		lineageTag: 085df662-0c5f-42be-90a8-2dd68ced07c6
+
+	measure 'Hospitals With High Overtime' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Overtime Rate %] ) && [Overtime Rate %] > [Overtime Rate Target] ) )
+		lineageTag: 9cc746b2-af86-41a9-a072-76ba445f07b7
+
+	measure 'Hospitals With Low OR Utilization' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [OR Utilization %] ) && [OR Utilization %] < [OR Utilization Target] ) )
+		lineageTag: 8b987f1f-6390-48b2-8f89-32e8f33982cc
+
+	measure 'Hospitals With High Surgery Cancellation' = COUNTROWS ( FILTER ( VALUES ( DimFacility[FacilityKey] ), NOT ISBLANK ( [Surgery Cancellation Rate %] ) && [Surgery Cancellation Rate %] > [Surgery Cancellation Target] ) )
+		lineageTag: 438ed1d7-ddb2-4202-9ccd-b27af0c8f3f9
+
+	measure 'Excess Initial Denied Claims' = SUMX ( VALUES ( DimFacility[FacilityKey] ), MAX ( 0, [Initial Denied Claims] - [Claims Adjudicated] * [Initial Denial Rate Target] ) )
+		lineageTag: 3d8e760d-dd1c-4bc4-a59a-897c0e606b5f
+
+	measure 'Excess Overtime Hours' = SUMX ( VALUES ( DimFacility[FacilityKey] ), MAX ( 0, [Overtime Hours] - [Actual Worked Hours] * [Overtime Rate Target] ) )
+		lineageTag: 1d29fd76-3025-4d9e-b880-5eb9551868d8
+
+	measure 'Excess Aged AR Amount' = SUMX ( VALUES ( DimFacility[FacilityKey] ), MAX ( 0, [A/R Above 90 Days] - [Closing Billed A/R] * [AR Above 90 Days Target] ) )
+		lineageTag: b0e1445f-a893-4c2b-b09e-e5158385c46a
+
+	measure 'Total Adverse Revenue Variance' = SUMX ( VALUES ( DimFacility[FacilityKey] ), MAX ( 0, - [Revenue Budget Variance] ) )
+		lineageTag: a3014936-d633-426f-9484-52f5f3db9d20
+
+	measure 'Total Adverse Expense Variance' = SUMX ( VALUES ( DimFacility[FacilityKey] ), MAX ( 0, [Expense Budget Variance] ) )
+		lineageTag: 7ab88704-f129-4e7b-a0a0-6f175e272cd0
+
+	measure 'Selected Reporting Period' = "From " & FORMAT ( [Reporting Start Date], "mmm yyyy" ) & " to " & FORMAT ( [Reporting End Date], "mmm yyyy" )
+		lineageTag: f18df3a5-3299-4f64-9eae-4ed525516d43
+
+	measure 'Selected Region' = IF ( ISBLANK ( SELECTEDVALUE ( DimFacility[Region] ) ), "All Regions", SELECTEDVALUE ( DimFacility[Region] ) )
+		lineageTag: 33a17fb6-5b8d-4727-ac19-b67944ad2de3
+
+	measure 'Selected Hospital' = IF ( ISBLANK ( SELECTEDVALUE ( DimFacility[FacilityName] ) ), "All Hospitals", SELECTEDVALUE ( DimFacility[FacilityName] ) )
+		lineageTag: ee323754-9704-4884-a8da-df7755877cd4
+
+	measure 'Selected Department' = IF ( ISBLANK ( SELECTEDVALUE ( DimDepartment[DepartmentName] ) ), "All Departments", SELECTEDVALUE ( DimDepartment[DepartmentName] ) )
+		lineageTag: e2f68b61-dffe-46cd-9f0d-1ab9eb97232d
+
+	measure 'Selected Service Line' = IF ( ISBLANK ( SELECTEDVALUE ( DimDepartment[ServiceLine] ) ), "All Service Lines", SELECTEDVALUE ( DimDepartment[ServiceLine] ) )
+		lineageTag: 361ccee2-4916-4bdb-ada6-0b4aefb52d2d
+
+	measure 'Selected Payer' = IF ( ISBLANK ( SELECTEDVALUE ( DimPayer[PayerName] ) ), "All Payers", SELECTEDVALUE ( DimPayer[PayerName] ) )
+		lineageTag: d120a594-1607-46d7-a352-d658782fbf7b
+
+	measure 'Revenue YoY Display' = IF ( ISBLANK ( [Operating Revenue YoY %] ), "No Data", IF ( [Operating Revenue YoY %] >= 0, "▲ ", "▼ " ) & FORMAT ( [Operating Revenue YoY %], "0.0%" ) )
+		lineageTag: 2e29e4ad-5b08-4dac-a5f9-a7650f10dce7
+
+	measure 'Margin YoY Display' = IF ( ISBLANK ( [Operating Margin YoY PP] ), "No Data", FORMAT ( [Operating Margin YoY PP], "+0.0;-0.0" ) & " pp" )
+		lineageTag: a861b903-19ee-4500-a1a0-21c8c21fa367
+
+	measure 'Denial YoY Display' = IF ( ISBLANK ( [Initial Denial Rate %] ), "No Data", FORMAT ( [Initial Denial Rate %], "0.0%" ) & " vs target " & FORMAT ( [Initial Denial Rate Target], "0.0%" ) )
+		lineageTag: b18544d0-f9fa-46a9-9793-eedaebdbe6cb
+
+	measure 'Revenue Variance Color' =
+			
+			VAR v = [Revenue Budget Variance]
+			RETURN IF ( ISBLANK ( v ), "", IF ( v >= 0, "#008A00", "#C00000" ) )
+		lineageTag: 7b37e46d-424f-40c2-aabc-4051cf6cdda7
+
+	measure 'Expense Variance Color' =
+			
+			VAR v = [Expense Budget Variance]
+			RETURN IF ( ISBLANK ( v ), "", IF ( v <= 0, "#008A00", "#C00000" ) )
+		lineageTag: 3be20bac-ff74-45a4-b614-c07b2c2d2fdd
+
+	measure 'Income Variance Color' =
+			
+			VAR v = [Income Budget Variance]
+			RETURN IF ( ISBLANK ( v ), "", IF ( v >= 0, "#008A00", "#C00000" ) )
+		lineageTag: b673d888-416c-4c02-8164-4550c2c5ee54
+
+	measure 'Denial Performance Color' = SWITCH ( [Denial Performance Status], "On Target", "#008A00", "Above Target", "#C00000", "#808080" )
+		lineageTag: c3c7782d-a911-4b6b-be1c-1ce5d82114d7
+
+	measure 'Collection Performance Color' = SWITCH ( [Collection Performance Status], "On Target", "#008A00", "Below Target", "#C00000", "#808080" )
+		lineageTag: 69d54864-5aa6-4b7a-8716-fed525994075
+
+	measure 'AR Performance Color' = SWITCH ( [AR Days Performance Status], "On Target", "#008A00", "Above Target", "#C00000", "#808080" )
+		lineageTag: 31ce2f3e-43b0-49ce-add6-b111ebcc71f3
+
+	measure 'Occupancy Performance Color' = SWITCH ( [Bed Occupancy Performance Status], "Optimal", "#008A00", "Low", "#008A00", "High", "#C00000", "#808080" )
+		lineageTag: 10d6f4c2-f5fb-48cc-936d-3c834d91c2ce
+
+	measure 'ED Wait Performance Color' = SWITCH ( [ED Wait Performance Status], "On Target", "#008A00", "Above Target", "#C00000", "#808080" )
+		lineageTag: a52ebbb3-39f9-416d-81e1-e1a0eb65c14a
+
+	measure 'Overtime Performance Color' = SWITCH ( [Overtime Performance Status], "On Target", "#008A00", "Above Target", "#C00000", "#808080" )
+		lineageTag: 0cc2a5c6-968b-418d-b3ba-0af834d5cac3
+
+	measure 'OR Utilization Color' = SWITCH ( [OR Utilization Performance Status], "On Target", "#008A00", "Below Target", "#C00000", "#808080" )
+		lineageTag: 0a70d82c-a205-4027-a581-8effbee3b8d4
+
+	measure 'Cancellation Performance Color' = SWITCH ( [Cancellation Performance Status], "On Target", "#008A00", "Above Target", "#C00000", "#808080" )
+		lineageTag: d50abf2c-5c7a-4ae0-8a4b-9f91c8f7bef6
+
+	measure 'Supplier Performance Color' = SWITCH ( [Supplier Performance Status], "On Target", "#008A00", "Below Target", "#C00000", "#808080" )
+		lineageTag: 180e7ef7-1f4c-4be6-a73a-70b4f0ad7c82
+
+	measure 'Executive Business Insight' = "Revenue " & FORMAT ( [Operating Revenue], "#,##0" ) & " | Margin " & FORMAT ( [Operating Margin %], "0.0%" ) & " | " & [Hospitals Below Income Budget] & " hospitals below income budget"
+		lineageTag: ad67cee1-1811-4c59-bc42-197ce37ec57a
+
+	measure 'Financial Business Insight' = "Revenue vs budget: " & FORMAT ( [Revenue Budget Variance], "+#,##0;-#,##0" ) & " | Expense vs budget: " & FORMAT ( [Expense Budget Variance], "+#,##0;-#,##0" )
+		lineageTag: 6b1d517e-c358-4a0f-b22a-da31b04668b2
+
+	measure 'RCM Business Insight' = "Initial denial rate " & FORMAT ( [Initial Denial Rate %], "0.0%" ) & " | Net days in A/R " & FORMAT ( [Net Days in A/R], "0.0" ) & " | Aged AR " & FORMAT ( [A/R Above 90 Days %], "0.0%" )
+		lineageTag: 815d3905-8f84-4986-a5e6-85d9f5490c84
+
+	measure 'Revenue Reconciliation Difference' = [Net Patient Service Revenue] - [RCM Net Revenue]
+		lineageTag: dd582d63-36d9-4ed2-a0c4-dd18ab5aa58f
+
+	measure 'Encounter Classification Difference' = [Total Encounters] - [Total Ambulatory Encounters] - [Inpatient Admissions]
+		lineageTag: e65616c7-9faa-4a67-909a-18d4da6bbf64
+
+	measure 'Patient Day Reconciliation Difference' = [Clinical Patient Days] - [Operations Patient Days]
+		lineageTag: 4ca8715a-0670-4595-b359-deeead90b035
+
+	measure 'Labor Cost Reconciliation Difference' = [Labor and Benefits Expense] - [Total Labor Cost]
+		lineageTag: 33c9d388-dc5a-4d5b-bc9a-c9c6f6c04d8f
+
+	measure 'AR Aging Reconciliation' = [Closing Billed A/R] - ( [A/R 0-30 Days] + [A/R 31-60 Days] + [A/R 61-90 Days] + [A/R 91-120 Days] + [A/R Above 120 Days] )
+		lineageTag: 07c237a1-d9e4-46e7-a7d3-dffe9aafdaa5
+
+	measure 'AR Balance Reconciliation' = [Closing A/R] - ([Closing Billed A/R] + [Unbilled A/R])
+		lineageTag: a8a4ce9a-2368-4b17-af38-ff1ec982953d
+
+	measure 'AR Continuity Difference' =
+			VAR K = MAX ( DimDate[DateKey] )
+			VAR PrevClosing = CALCULATE ( SUM ( FactRevenueCycleDaily[OutstandingAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 1 )
+			VAR CurOpening = CALCULATE ( SUM ( FactRevenueCycleDaily[OpeningAR] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K )
+			RETURN CurOpening - PrevClosing
+		lineageTag: ff9a5812-d5c4-4f0e-a973-6cea800d17c5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Headcount Continuity Difference' =
+			
+			VAR K = MAX ( DimDate[DateKey] )
+			VAR PrevClosing = CALCULATE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K - 1 )
+			VAR CurOpening = CALCULATE ( SUM ( FactOperationsDaily[EmployeeHeadcount] ), REMOVEFILTERS ( DimDate ), DimDate[DateKey] = K )
+			RETURN CurOpening - PrevClosing
+		formatString: 0
+		lineageTag: d71b829d-3a9a-4d4a-aa25-d1a0c19ac434
+
+	measure 'Bed Capacity Violation Count' = COUNTROWS ( FILTER ( FactOperationsDaily, FactOperationsDaily[OccupiedBedHours] > FactOperationsDaily[InServiceBedHours] ) )
+		lineageTag: ae75556e-1344-491a-983e-1498d33cf058
+
+	measure 'Claim Denial Violation Count' = COUNTROWS ( FILTER ( FactRevenueCycleDaily, FactRevenueCycleDaily[DeniedClaimCount] > FactRevenueCycleDaily[AdjudicatedClaimCount] ) )
+		lineageTag: 64b63703-579c-42ba-ba3e-0341ea045f8b
+
+	measure 'Clean Claim Violation Count' = COUNTROWS ( FILTER ( FactRevenueCycleDaily, FactRevenueCycleDaily[CleanClaimCount] > FactRevenueCycleDaily[CleanClaimEligibleCount] ) )
+		lineageTag: 969e1b62-2a9f-4301-9eeb-74187b92ac15
+
+	measure 'Appeal Violation Count' = COUNTROWS ( FILTER ( FactRevenueCycleDaily, FactRevenueCycleDaily[SuccessfulAppealCount] > FactRevenueCycleDaily[ResolvedAppealCount] ) )
+		lineageTag: d42e9382-5fdd-4cf8-80a6-84720beb10ca
+
+	measure 'Readmission Violation Count' = COUNTROWS ( FILTER ( FactQualityDaily, FactQualityDaily[ReadmissionCount] > FactQualityDaily[EligibleReadmissionDischarges] ) )
+		lineageTag: 677580f5-98aa-430e-81d8-a5f19813307f
+
+	measure 'Overtime Violation Count' = COUNTROWS ( FILTER ( FactOperationsDaily, FactOperationsDaily[OvertimeHours] > ( FactOperationsDaily[RegularHours] + FactOperationsDaily[OvertimeHours] ) ) )
+		lineageTag: 4e6b0df7-20f9-4e37-956a-7e4d425a574d
+
+	measure 'Shift Fill Violation Count' = COUNTROWS ( FILTER ( FactOperationsDaily, FactOperationsDaily[FilledShifts] > FactOperationsDaily[RequiredShifts] ) )
+		lineageTag: ebc972fc-3762-4084-bdb1-412bb8f53208
+
+	measure 'OR Capacity Violation Count' = COUNTROWS ( FILTER ( FactOperationsDaily, FactOperationsDaily[ORUtilizedMinutes] > FactOperationsDaily[ORAvailableMinutes] ) )
+		lineageTag: 03244553-6d0d-4dcf-8c93-5ba26d8de4d8
+
+	measure 'Stockout Violation Count' = COUNTROWS ( FILTER ( FactSupplyChainDaily, FactSupplyChainDaily[StockoutSKUDays] > FactSupplyChainDaily[EligibleSKUDays] ) )
+		lineageTag: 77fd44e6-140c-4d2e-8ecc-8bb35c6bca18
+
+	measure 'Supplier Delivery Violation Count' = COUNTROWS ( FILTER ( FactSupplyChainDaily, FactSupplyChainDaily[OnTimeDeliveryCount] > FactSupplyChainDaily[EligibleDeliveryCount] ) )
+		lineageTag: 725519f9-672a-4cfb-89bb-a0ee1af0df19
+
+	measure 'Patient NPSR (Encounters)' = SUM ( FactPatientDaily[NetPatientServiceRevenue] )
+		lineageTag: 0458213a-6ab6-4450-bcfe-b9e93c84d956
+
+	measure 'Referral Conversion %' =
+			DIVIDE ( SUM ( FactPatientDaily[ReferralsConverted] ) ,
+			                                 SUM ( FactPatientDaily[ReferralsEligible] ) )
+		formatString: 0.0%
+		lineageTag: 5f6e8ce5-84bb-4fc3-9c7a-35fc98930fc4
+
+	measure 'Labor by component' = SWITCH ( SELECTEDVALUE ( LaborComponent[Component] ), "Regular and benefits", [Regular Labor Cost], "Overtime (estimated)", [Overtime Labor Cost], "Agency staff", [Agency Staff Cost], [Total Labor Cost] )
+		formatString: $#,0;($#,0);$0
+		displayFolder: Operations dashboards
+		lineageTag: 4e84d16f-d107-4995-8a46-d0294453daa6
+
+	measure 'Staffing budget' = CALCULATE ( [Budget Amount], DimGLAccount[PLGroup] = "Labor" )
+		formatString: $#,0;($#,0);$0
+		displayFolder: Operations dashboards
+		lineageTag: 1c801cd1-bcd9-4e7c-bcab-57a2a4e81df5
+
+	measure 'Labor vs plan' = [Total Labor Cost] - [Staffing budget]
+		formatString: $#,0;($#,0);$0
+		displayFolder: Operations dashboards
+		lineageTag: c916a9f4-c167-450b-8d18-0adaf35d4710
+
+	measure 'Staffing heat color' = SWITCH ( TRUE (), ISBLANK ( [Overtime Rate %] ), "#FFFFFF", [Overtime Rate %] > [Overtime Rate Target], "#FCE1E3", "#D8F6EB" )
+		displayFolder: Operations dashboards
+		lineageTag: 0716a8af-932a-434d-a51c-9fdaedf953fc
+
+	measure 'Staffing text color' = IF ( [Overtime Rate %] > [Overtime Rate Target], "#A12431", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: f5066d6f-dadf-41f6-848b-aea05d4c1a96
+
+	measure 'Delivery text color' = IF ( [Supplier On-Time Delivery %] < [Supplier On-Time Delivery Target], "#AF2E25", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: 556c1379-89af-45a8-af8d-01cfd148f69b
+
+	measure 'Cancellation text color' = IF ( [Surgery Cancellation Rate %] > [Surgery Cancellation Target], "#AF2E25", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: 46caad10-8760-4150-ab1f-7e18bed999e1
+
+	measure 'Overtime gap' = IF ( NOT ISBLANK ( [Overtime Rate %] ), 100 * ( [Overtime Rate %] - [Overtime Rate Target] ) )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 20874ca1-7242-46dc-b0cb-70ae587c0b03
+
+	measure 'Highest regional overtime' = MAXX ( VALUES ( DimFacility[Region] ), [Overtime Rate %] )
+		formatString: 0.0%
+		displayFolder: Operations dashboards
+		lineageTag: 0cc1898b-d9b8-449f-9a18-688b1203e5d8
+
+	measure 'Lowest regional fill' = MINX ( VALUES ( DimFacility[Region] ), [Shift Fill Rate %] )
+		formatString: 0.0%
+		displayFolder: Operations dashboards
+		lineageTag: 7ee280cd-452f-4828-9ad4-e43551f10c96
+
+	measure 'OR gap' = IF ( NOT ISBLANK ( [OR Utilization %] ), [OR Utilization Target Variance PP] )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 0af3025a-8c02-41de-9bac-4bb9c1682c14
+
+	measure 'First start gap' = IF ( NOT ISBLANK ( [First Case On-Time Start %] ), [First Case Target Variance PP] )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 4b82ab52-fd6f-4a8f-b426-ae8a2762acac
+
+	measure 'Cancellation gap' = IF ( NOT ISBLANK ( [Surgery Cancellation Rate %] ), -[Cancellation Target Variance PP] )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 71bb4c96-bf75-46f8-8521-8c4a766c4b66
+
+	measure 'Highest regional cancellation' = MAXX ( VALUES ( DimFacility[Region] ), [Surgery Cancellation Rate %] )
+		formatString: 0.0%
+		displayFolder: Operations dashboards
+		lineageTag: d6297cfd-3571-40a7-bab2-e9fe5d6d823a
+
+	measure 'Pharmacy share of exposure' = DIVIDE ( CALCULATE ( [Near-Expiry Inventory Value], KEEPFILTERS ( DimProductCategory[CategoryGroup] = "Pharmacy" ) ), [Near-Expiry Inventory Value] )
+		formatString: 0.0%
+		displayFolder: Operations dashboards
+		lineageTag: b63a46a9-77d5-4d42-adca-1e89756e7164
+
+	measure 'Delivery gap' = IF ( NOT ISBLANK ( [Supplier On-Time Delivery %] ), [Supplier Delivery Target Variance PP] )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 4f625059-099f-4a89-a372-699dc8a7c3d3
+
+	measure 'Dashboard scope' = "Through " & FORMAT ( MAX ( DimDate[Date] ), "MMM yyyy" ) & "    •    " & IF ( HASONEVALUE ( DimFacility[Region] ), SELECTEDVALUE ( DimFacility[Region] ), IF ( ISFILTERED ( DimFacility[Region] ), "Selected regions", "All regions" ) ) & "    •    " & FORMAT ( [Total Hospitals], "0" ) & IF ( [Total Hospitals] = 1, " hospital", " hospitals" )
+		displayFolder: Operations dashboards
+		lineageTag: e7975a2d-ab87-4c2c-90a9-90f975e371de
+
+	measure 'Period end label' = "End " & FORMAT ( MAX ( DimDate[Date] ), "MMM yyyy" )
+		displayFolder: Operations dashboards
+		lineageTag: a19c7e8a-e832-415b-8d72-2ea35cfc1665
+
+	measure 'Agency share label' = FORMAT ( [Agency Labor Cost %], "0.0%" ) & " of labor cost"
+		displayFolder: Operations dashboards
+		lineageTag: b45fd5ac-ecbf-41a8-b27f-b41f1439135f
+
+	measure 'Labor plan label' = "Plan  " & FORMAT ( [Staffing budget] / 1000000, "$#,0.0" ) & "M"
+		displayFolder: Operations dashboards
+		lineageTag: e61e49bd-0dbc-4049-8f56-8e4a7cfd0116
+
+	measure 'Cases YoY label' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PrevCases = CALCULATE ( [Completed Surgeries], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) RETURN IF ( ISBLANK ( PrevCases ) || PrevCases = 0, "Completed cases", FORMAT ( DIVIDE ( [Completed Surgeries] - PrevCases, PrevCases ), "+0.0%;-0.0%;0.0%" ) & " vs prior year" )
+		displayFolder: Operations dashboards
+		lineageTag: dc785b02-20aa-4749-80e6-9b134a744504
+
+	measure 'Closing Headcount card' = IF ( NOT ISBLANK ( [Closing Headcount] ), FORMAT ( [Closing Headcount], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: aa6925d2-3a9e-411f-9119-a57b482f6eb5
+
+	measure 'Closing FTE card' = IF ( NOT ISBLANK ( [Closing FTE] ), FORMAT ( [Closing FTE], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 62f49e66-d564-40a3-a16f-92878408af5c
+
+	measure 'Profit per Surgical Case card' = IF ( NOT ISBLANK ( [Profit per Surgical Case] ), FORMAT ( [Profit per Surgical Case], "$#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 07ff6c79-f63e-4afa-aab0-f2af09c8ba8c
+
+	measure 'Completed Surgeries card' = IF ( NOT ISBLANK ( [Completed Surgeries] ), FORMAT ( [Completed Surgeries], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 14043ec1-76c7-4172-94ab-3633e4b39dc1
+
+	measure 'Total Labor Cost card' = VAR AmountUSD = [Total Labor Cost] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: 1e362098-3974-419b-926c-912fd95b527c
+
+	measure 'Agency Staff Cost card' = VAR AmountUSD = [Agency Staff Cost] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: e72dfe67-0d8f-4db1-a9d9-a37074d6cb27
+
+	measure 'Purchase Price Variance card' = VAR AmountUSD = [Purchase Price Variance] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: 0282c752-2879-46b0-85fc-2f825a33a30a
+
+	measure 'Labor vs plan card' = VAR AmountUSD = [Labor vs plan] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: 20924071-5384-46cb-9688-b97e21b817eb
+
+	measure 'Medication Consumption Cost card' = VAR AmountUSD = [Medication Consumption Cost] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: 3cb04d72-2629-4e53-b0de-77360993baea
+
+	measure 'Closing Inventory Value card' = VAR AmountUSD = [Closing Inventory Value] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: faabb2de-4614-46d7-940b-af52cc6c7580
+
+	measure 'Near-Expiry Inventory Value card' = VAR AmountUSD = [Near-Expiry Inventory Value] RETURN IF ( NOT ISBLANK ( AmountUSD ), SWITCH ( TRUE (), ABS ( AmountUSD ) >= 1000000000, FORMAT ( AmountUSD / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( AmountUSD ) >= 1000000, FORMAT ( AmountUSD / 1000000, "$0.0;-$0.0" ) & "M", FORMAT ( AmountUSD, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Operations dashboards
+		lineageTag: 3b903e79-e6b9-4170-86a4-3f2ebb588dd8
+
+	measure 'Total Encounters display' = IF ( NOT ISBLANK ( [Total Encounters] ), FORMAT ( [Total Encounters], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 1a2dced7-aebe-4773-b897-cdbaa54135bb
+
+	measure 'Total Encounters comparison' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PrevValue = CALCULATE ( [Total Encounters], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) RETURN IF ( ISBLANK ( PrevValue ) || PrevValue = 0, "Selected period", FORMAT ( DIVIDE ( [Total Encounters] - PrevValue, PrevValue ), "+0.0%;-0.0%;0.0%" ) & " vs prior year" )
+		displayFolder: Operations dashboards
+		lineageTag: eb96e1da-079d-4e9f-a3a7-4e11cf457fc0
+
+	measure 'Inpatient Admissions display' = IF ( NOT ISBLANK ( [Inpatient Admissions] ), FORMAT ( [Inpatient Admissions], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 582645ed-79dc-4351-92fe-5b18724a4f90
+
+	measure 'Inpatient Admissions comparison' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PrevValue = CALCULATE ( [Inpatient Admissions], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) RETURN IF ( ISBLANK ( PrevValue ) || PrevValue = 0, "Selected period", FORMAT ( DIVIDE ( [Inpatient Admissions] - PrevValue, PrevValue ), "+0.0%;-0.0%;0.0%" ) & " vs prior year" )
+		displayFolder: Operations dashboards
+		lineageTag: a137d011-3a4a-4cb6-8fda-45c4f783436f
+
+	measure 'Outpatient Visits display' = IF ( NOT ISBLANK ( [Outpatient Visits] ), FORMAT ( [Outpatient Visits], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 2ce9a761-2682-4bd5-9ef7-c5307b6ee7e5
+
+	measure 'ED Visits display' = IF ( NOT ISBLANK ( [ED Visits] ), FORMAT ( [ED Visits], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 9c21c5bf-5f58-49e2-a4b9-36f4d2a63f10
+
+	measure 'ED Visits comparison' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PrevValue = CALCULATE ( [ED Visits], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) RETURN IF ( ISBLANK ( PrevValue ) || PrevValue = 0, "Selected period", FORMAT ( DIVIDE ( [ED Visits] - PrevValue, PrevValue ), "+0.0%;-0.0%;0.0%" ) & " vs prior year" )
+		displayFolder: Operations dashboards
+		lineageTag: 94c685d0-1c95-4b7c-a303-69aa0df03d92
+
+	measure 'Average Daily Census display' = IF ( NOT ISBLANK ( [Average Daily Census] ), FORMAT ( [Average Daily Census], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: ade4385a-d699-49d0-8003-9ce83bf3f568
+
+	measure 'Closing In-Service Beds display' = IF ( NOT ISBLANK ( [Closing In-Service Beds] ), FORMAT ( [Closing In-Service Beds], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: 71f9e41f-0048-4503-9a44-76bb66d410c0
+
+	measure 'Closing Occupied Beds display' = IF ( NOT ISBLANK ( [Closing Occupied Beds] ), FORMAT ( [Closing Occupied Beds], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: abc138b0-da62-4651-a1cf-63a21a81f70f
+
+	measure 'Closing Available Beds display' = IF ( NOT ISBLANK ( [Closing Available Beds] ), FORMAT ( [Closing Available Beds], "#,0" ) )
+		displayFolder: Operations dashboards
+		lineageTag: db61d39b-11dc-4d71-a67e-a39735ca57fa
+
+	measure 'ED share caption' = FORMAT ( [ED Encounter Mix %], "0.0%" ) & " of encounters"
+		displayFolder: Operations dashboards
+		lineageTag: 34d0c554-0102-430d-b290-96573acf95fc
+
+	measure 'Beds occupied caption' = FORMAT ( [Closing Bed Occupancy %], "0.0%" ) & " at period end"
+		displayFolder: Operations dashboards
+		lineageTag: 8759f2a7-da93-469f-ad9a-696750b3e369
+
+	measure 'Beds available caption' = "End " & FORMAT ( MAX ( DimDate[Date] ), "MMM" ) & "  •  " & FORMAT ( [Closing In-Service Beds] - [Closing Occupied Beds] - [Closing Available Beds], "#,0" ) & " other"
+		displayFolder: Operations dashboards
+		lineageTag: d8a96f99-138d-4d0b-b019-96a4cd296934
+
+	measure 'Wait heatmap minutes' = [Average Door-to-Provider Minutes]
+		formatString: 0
+		displayFolder: Operations dashboards
+		lineageTag: ed73ec16-3b6a-4f41-a38a-0f4741810db7
+
+	measure 'Occupancy heatmap rate' = [Bed Occupancy Rate %]
+		formatString: 0%
+		displayFolder: Operations dashboards
+		lineageTag: 3232ec56-9686-46a8-81fd-daaedc5ae501
+
+	measure 'Wait heat background' = VAR ResultValue = [Average Door-to-Provider Minutes] RETURN SWITCH ( TRUE (), ISBLANK ( ResultValue ), "#FFFFFF", ResultValue < 0, "#FFF0CF", ResultValue > [ED Provider Wait Target], "#FCE1E3", "#D8F6EB" )
+		displayFolder: Operations dashboards
+		lineageTag: c204606f-0d57-4b27-a465-2bd734dd1d8c
+
+	measure 'Wait heat text' = VAR ResultValue = [Average Door-to-Provider Minutes] RETURN SWITCH ( TRUE (), ISBLANK ( ResultValue ), "#FFFFFF", ResultValue < 0, "#974900", ResultValue > [ED Provider Wait Target], "#A12431", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: b399ec44-576e-47fa-815e-505b8b8fb4e6
+
+	measure 'Beds heat background' = VAR ResultValue = [Bed Occupancy Rate %] RETURN SWITCH ( TRUE (), ISBLANK ( ResultValue ), "#FFFFFF", ResultValue < [Bed Occupancy Lower Target], "#FFF0CF", ResultValue > [Bed Occupancy Upper Target], "#FCE1E3", "#D8F6EB" )
+		displayFolder: Operations dashboards
+		lineageTag: cb320d5d-c3a1-4a9a-b978-a7f54627de57
+
+	measure 'Beds heat text' = VAR ResultValue = [Bed Occupancy Rate %] RETURN SWITCH ( TRUE (), ISBLANK ( ResultValue ), "#FFFFFF", ResultValue < [Bed Occupancy Lower Target], "#974900", ResultValue > [Bed Occupancy Upper Target], "#A12431", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: c0d06a8b-2ed0-4a1b-a2b6-06c01581de55
+
+	measure 'LWBS score color' = IF ( [LWBS Rate %] > [LWBS Rate Target], "#A12431", "#076447" )
+		displayFolder: Operations dashboards
+		lineageTag: a1678770-9221-42d3-af84-45d31740083b
+
+	measure 'Provider wait difference' = -[ED Wait Target Variance]
+		formatString: +0.0" min";-0.0" min";0.0" min"
+		displayFolder: Operations dashboards
+		lineageTag: bf7cc74c-1b3c-4f5d-8bd5-fdea97a39b5d
+
+	measure 'LWBS difference' = -[LWBS Target Variance PP]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: c64d13ad-e3a2-4252-8e51-5c9874415642
+
+	measure 'West wait gap' = CALCULATE ( [Provider wait difference], DimFacility[Region] = "West" )
+		formatString: +0.0" min";-0.0" min";0.0" min"
+		displayFolder: Operations dashboards
+		lineageTag: 5c502333-4f2d-4e4f-8965-225a33a8d4cc
+
+	measure 'Northeast wait gap' = CALCULATE ( [Provider wait difference], DimFacility[Region] = "Northeast" )
+		formatString: +0.0" min";-0.0" min";0.0" min"
+		displayFolder: Operations dashboards
+		lineageTag: 4203b056-6d42-4521-86be-79520c222de3
+
+	measure 'Readmission regional gap' = VAR FocusRegion = SELECTEDVALUE ( DimFacility[Region], "West" ) VAR RegionValue = CALCULATE ( [30-Day Readmission Rate %], DimFacility[Region] = FocusRegion ) VAR AllValue = CALCULATE ( [30-Day Readmission Rate %], REMOVEFILTERS ( DimFacility[Region] ) ) RETURN IF ( NOT ISBLANK ( RegionValue ), ( RegionValue - AllValue ) * 100 )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 4d2ea2bd-5af1-4ab5-9f15-040f4090ec13
+
+	measure 'Falls regional gap' = VAR FocusRegion = SELECTEDVALUE ( DimFacility[Region], "West" ) VAR RegionValue = CALCULATE ( [Falls per 1,000 Patient Days], DimFacility[Region] = FocusRegion ) VAR AllValue = CALCULATE ( [Falls per 1,000 Patient Days], REMOVEFILTERS ( DimFacility[Region] ) ) RETURN IF ( NOT ISBLANK ( RegionValue ), ( RegionValue - AllValue ) * 1 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Operations dashboards
+		lineageTag: 20e79a90-87ae-44bd-a5a9-3051fa39ebf4
+
+	measure 'CLABSI regional gap' = VAR FocusRegion = SELECTEDVALUE ( DimFacility[Region], "West" ) VAR RegionValue = CALCULATE ( [CLABSI Rate per 1,000 Line Days], DimFacility[Region] = FocusRegion ) VAR AllValue = CALCULATE ( [CLABSI Rate per 1,000 Line Days], REMOVEFILTERS ( DimFacility[Region] ) ) RETURN IF ( NOT ISBLANK ( RegionValue ), ( RegionValue - AllValue ) * 1 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Operations dashboards
+		lineageTag: abec444c-9ba1-4ca4-b160-1f9c407f3692
+
+	measure 'Survey regional gap' = VAR FocusRegion = SELECTEDVALUE ( DimFacility[Region], "West" ) VAR RegionValue = CALCULATE ( [Positive Patient Experience %], DimFacility[Region] = FocusRegion ) VAR AllValue = CALCULATE ( [Positive Patient Experience %], REMOVEFILTERS ( DimFacility[Region] ) ) RETURN IF ( NOT ISBLANK ( RegionValue ), ( RegionValue - AllValue ) * 100 )
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Operations dashboards
+		lineageTag: 67987d4a-c7c9-4709-b305-1ddd37a9da06
+
+	measure 'Quality comparison heading' = SELECTEDVALUE ( DimFacility[Region], "West" ) & " vs network"
+		displayFolder: Operations dashboards
+		lineageTag: cb8457da-09a5-44ae-b7cc-460e0c49dd26
+
+	measure 'Operating Revenue label' = VAR Amt = [Operating Revenue] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 9f869b44-6d47-4af3-8c7f-690bd8106bc7
+
+	measure 'Operating Income label' = VAR Amt = [Operating Income] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 8fe75e43-163e-4911-8e55-fae36ab4bcd3
+
+	measure 'Net Patient Service Revenue label' = VAR Amt = [Net Patient Service Revenue] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 14311d08-5c6f-45af-8cf2-a4fafcde7a9d
+
+	measure 'Operating Expenses label' = VAR Amt = [Operating Expenses] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 34d7f03f-d7e3-4693-bae2-8c29274b92c8
+
+	measure 'Income Budget Variance label' = VAR Amt = [Income Budget Variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 2866c651-a2e1-45e5-b974-f7020d0fd3da
+
+	measure 'Closing A/R label' = VAR Amt = [Closing A/R] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: a65d6cb7-4f0c-4e29-b517-a8992c8383ca
+
+	measure 'Budget Operating Income label' = VAR Amt = [Budget Operating Income] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 1cc80d2b-e3f0-4bbd-8622-7ad6e40330a4
+
+	measure 'Revenue Budget Variance label' = VAR Amt = [Revenue Budget Variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 53c6e2b2-b56f-4102-91bf-43ed1b3961f6
+
+	measure 'Expense Budget Variance label' = VAR Amt = [Expense Budget Variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 028695ce-a246-4fee-82c5-bf9af1927968
+
+	measure 'Labor and Benefits Expense label' = VAR Amt = [Labor and Benefits Expense] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 8bd6c2cd-2b8f-412a-a822-b5e8bdeb451a
+
+	measure 'Labor Budget Variance label' = VAR Amt = [Labor Budget Variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: e76f82dd-b01e-4004-8ead-5d7164511902
+
+	measure 'Supply Budget Variance label' = VAR Amt = [Supply Budget Variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: ac89783d-63bd-4ef3-85e4-b980d4a05e4f
+
+	measure 'Patient revenue variance label' = VAR Amt = [Patient revenue variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 469f6c05-d710-4dec-bab9-8909ac99ea9e
+
+	measure 'Other expense variance label' = VAR Amt = [Other expense variance] RETURN IF ( NOT ISBLANK ( Amt ), SWITCH ( TRUE (), ABS ( Amt ) >= 1000000000, FORMAT ( Amt / 1000000000, "$0.00;-$0.00" ) & "B", ABS ( Amt ) >= 1000000, FORMAT ( Amt / 1000000, "+$#,0.0;-$#,0.0" ) & "M", FORMAT ( Amt, "$#,0;-$#,0;$0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 8288f97c-f0e9-444a-aaee-d5d8220d9de3
+
+	measure 'Patient revenue variance' = [Net Patient Service Revenue] - [Budget Net Patient Revenue]
+		formatString: $#,0;($#,0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 3f66d300-845f-40c8-ac38-308d7a8c9079
+
+	measure 'Other expense variance' = [Expense Budget Variance] - [Labor Budget Variance] - [Supply Budget Variance]
+		formatString: $#,0;($#,0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 96607920-95d7-4206-8217-5b45ab3d6f27
+
+	measure 'Denial gap' = -[Denial Target Variance PP]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Financial dashboards
+		lineageTag: b2fe79e3-1593-4ca7-a254-4404ad485bad
+
+	measure 'Aged receivables gap' = -[Aged AR Target Variance PP]
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Financial dashboards
+		lineageTag: 8ee00ca1-8e56-48bc-a949-91be73157e84
+
+	measure 'Days above plan' = [Net Days in A/R] - [Net AR Days Target]
+		formatString: +0.0" d";-0.0" d";0.0" d"
+		displayFolder: Financial dashboards
+		lineageTag: f88e9172-1fa6-433b-b811-c2a384035d49
+
+	measure 'Revenue comparison' = [Revenue Budget Variance label] & " vs budget"
+		displayFolder: Financial dashboards
+		lineageTag: b3365027-08da-49b9-a767-5abc5fbef952
+
+	measure 'Income comparison' = [Income Budget Variance label] & " vs plan"
+		displayFolder: Financial dashboards
+		lineageTag: 49e25e31-4b47-4d07-9af1-8d412bb6d322
+
+	measure 'Expense comparison' = [Expense Budget Variance label] & " vs plan"
+		displayFolder: Financial dashboards
+		lineageTag: 6f6df828-e930-4311-b774-df4d2ec9c2f6
+
+	measure 'Plan income caption' = "Budget " & [Budget Operating Income label]
+		displayFolder: Financial dashboards
+		lineageTag: 5c5f4a2f-35f3-4785-b119-4d3d209c8398
+
+	measure 'Plan margin caption' = "Plan " & FORMAT ( [Budget Operating Margin %], "0.00%" )
+		displayFolder: Financial dashboards
+		lineageTag: bdc8a818-3b4e-41cc-82ef-87ab5766df98
+
+	measure 'Patient revenue caption' = FORMAT ( [Patient Revenue Contribution %], "0.0%" ) & " of revenue"
+		displayFolder: Financial dashboards
+		lineageTag: 9f11bfe4-4a41-41f2-a629-d41571fcf067
+
+	measure 'Labor share caption' = [Labor and Benefits Expense label] & " labor and benefits"
+		displayFolder: Financial dashboards
+		lineageTag: e91846e8-0b6f-43d7-902d-382f7672587f
+
+	measure 'Denial comparison' = FORMAT ( [Denial gap], "+0.0;-0.0;0.0" ) & " pp vs 5% target"
+		displayFolder: Financial dashboards
+		lineageTag: 88ea0a4d-a6a5-464d-9d1a-43eb8b1aea01
+
+	measure 'Payer scope' = "Through " & FORMAT ( MAX ( DimDate[Date] ), "MMM yyyy" ) & "   •   " & FORMAT ( [Total Hospitals], "0" ) & " hospitals   •   " & SELECTEDVALUE ( DimPayer[PayerCategory], IF ( ISFILTERED ( DimPayer[PayerCategory] ), "Selected payers", "All payers" ) )
+		displayFolder: Financial dashboards
+		lineageTag: 4262cf85-4b33-48ed-a0fd-c6b20835b147
+
+	measure 'Income prior change' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PriorValue = CALCULATE ( [Operating Income], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) VAR Diff = [Operating Income] - PriorValue RETURN IF ( ISBLANK ( PriorValue ), "Selected period", FORMAT ( Diff / 1000000, "+$0.0;-$0.0;$0" ) & "M" & " vs prior year" )
+		displayFolder: Financial dashboards
+		lineageTag: 17bf8820-ea08-4ade-ba58-1f08ab73c2ee
+
+	measure 'Margin prior change' = VAR Y = SELECTEDVALUE ( DimDate[Year] ) VAR PriorValue = CALCULATE ( [Operating Margin %], REMOVEFILTERS ( DimDate ), DimDate[Year] = Y - 1 ) VAR Diff = [Operating Margin %] - PriorValue RETURN IF ( ISBLANK ( PriorValue ), "Selected period", FORMAT ( Diff * 100, "+0.00;-0.00;0.00" ) & " pp" & " vs prior year" )
+		displayFolder: Financial dashboards
+		lineageTag: 0dcb4f75-8a67-406a-a9cc-b363f9715db9
+
+	measure 'Revenue in millions' = DIVIDE ( [Operating Revenue], 1000000 )
+		formatString: $#,0.0;($#,0.0);$0
+		displayFolder: Financial dashboards
+		lineageTag: ec08c4b3-21e7-4a82-b6fc-e6b3df6bb3e0
+
+	measure 'Income in millions' = DIVIDE ( [Operating Income], 1000000 )
+		formatString: $#,0.0;($#,0.0);$0
+		displayFolder: Financial dashboards
+		lineageTag: b76169a5-83b1-4677-a4d7-eb673a8a5bc2
+
+	measure 'Billed in millions' = DIVIDE ( [Closing Billed A/R], 1000000 )
+		formatString: $#,0.0;($#,0.0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 5d0e57a7-f867-447a-8e7d-e98a370596f1
+
+	measure 'Denial highlight' = IF ( [Initial Denial Rate %] > [Initial Denial Rate Target], "#B52D32", "#037557" )
+		displayFolder: Financial dashboards
+		lineageTag: 95a05545-9c24-4590-8fb1-4533c1c1c718
+
+	measure 'Aging highlight' = IF ( [A/R Above 90 Days %] > [AR Above 90 Days Target], "#B52D32", "#037557" )
+		displayFolder: Financial dashboards
+		lineageTag: 58553b29-3e9e-4362-87e1-e6ea644d80ae
+
+	measure 'Statement Actual' = DIVIDE ( SWITCH ( SELECTEDVALUE ( IncomeStatement[Ordinal] ), 1, [Net Patient Service Revenue], 2, [Other Operating Revenue], 3, [Labor and Benefits Expense], 4, [Supplies and Medication Expense], 5, [Net Patient Service Revenue] + [Other Operating Revenue] - [Operating Income] - [Labor and Benefits Expense] - [Supplies and Medication Expense], [Operating Income] ), 1000000 )
+		formatString: $#,0.0;($#,0.0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 8333caaf-0e6e-4761-ad19-5d6d5d7a4d38
+
+	measure 'Statement Budget' = DIVIDE ( SWITCH ( SELECTEDVALUE ( IncomeStatement[Ordinal] ), 1, [Budget Net Patient Revenue], 2, [Budget Other Operating Revenue], 3, [Budget Labor Cost], 4, [Budget Supply Cost], 5, [Budget Net Patient Revenue] + [Budget Other Operating Revenue] - [Budget Operating Income] - [Budget Labor Cost] - [Budget Supply Cost], [Budget Operating Income] ), 1000000 )
+		formatString: $#,0.0;($#,0.0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 6911529d-ac0f-42ad-8622-17a1d3823fc2
+
+	measure 'Statement variance' = ( [Statement Actual] - [Statement Budget] ) * IF ( SELECTEDVALUE ( IncomeStatement[Ordinal], 0 ) >= 3, -1, 1 )
+		formatString: +$#,0.0;-$#,0.0;$0
+		displayFolder: Financial dashboards
+		lineageTag: 2d5a303e-3e49-4acd-89a5-eb8562ec458d
+
+	measure 'Statement color' = IF ( [Statement variance] < 0, "#B52D32", "#037557" )
+		displayFolder: Financial dashboards
+		lineageTag: d79e19f2-b82f-46e8-bb85-1f609dd37f8a
+
+	measure 'Income bridge amount' = SWITCH ( SELECTEDVALUE ( IncomeBridge[Ordinal] ), 1, [Budget Operating Income], 2, [Revenue Budget Variance], 3, [Labor Budget Variance], 4, [Supply Budget Variance], 5, [Other expense variance] )
+		formatString: $#,0;($#,0);$0
+		displayFolder: Financial dashboards
+		lineageTag: 0a745cd5-163c-4900-bd3e-d2b47526e491
+
+	measure 'Total Encounters compact' = VAR Vol = [Total Encounters] RETURN IF ( NOT ISBLANK ( Vol ), SWITCH ( TRUE (), Vol >= 1000000, FORMAT ( Vol / 1000000, "0.00" ) & "M", Vol >= 1000, FORMAT ( Vol / 1000, "0.0" ) & "K", FORMAT ( Vol, "#,0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 9a9387ae-a638-48ac-858c-05043fa542e2
+
+	measure 'Inpatient Admissions compact' = VAR Vol = [Inpatient Admissions] RETURN IF ( NOT ISBLANK ( Vol ), SWITCH ( TRUE (), Vol >= 1000000, FORMAT ( Vol / 1000000, "0.00" ) & "M", Vol >= 1000, FORMAT ( Vol / 1000, "0.0" ) & "K", FORMAT ( Vol, "#,0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: d0be06a8-5982-4d71-8a8c-9b2c2cf680ef
+
+	measure 'Outpatient Visits compact' = VAR Vol = [Outpatient Visits] RETURN IF ( NOT ISBLANK ( Vol ), SWITCH ( TRUE (), Vol >= 1000000, FORMAT ( Vol / 1000000, "0.00" ) & "M", Vol >= 1000, FORMAT ( Vol / 1000, "0.0" ) & "K", FORMAT ( Vol, "#,0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: d11a6232-4c2d-40ef-b9a6-6a5376e27cda
+
+	measure 'ED Visits compact' = VAR Vol = [ED Visits] RETURN IF ( NOT ISBLANK ( Vol ), SWITCH ( TRUE (), Vol >= 1000000, FORMAT ( Vol / 1000000, "0.00" ) & "M", Vol >= 1000, FORMAT ( Vol / 1000, "0.0" ) & "K", FORMAT ( Vol, "#,0" ) ) )
+		displayFolder: Financial dashboards
+		lineageTag: 0e178386-2842-425a-abfa-a84adc2fefe9
+
+	column Column
+		formatString: 0
+		lineageTag: 2133ba9c-8136-4a0a-8234-85d736609a7b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measurs Table' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 94c2ab4d97dd4255aa259ff3ecede619
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset Surgery & OR",
+  "name": "7d68c68b1f9fe57f5b48",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "c419a937605327674890",
+      "61bad27a4aa982ece29c"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "6609c059b3e4a9a9b6162087",
+    "sections": {
+      "6609c059b3e4a9a9b6162087": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

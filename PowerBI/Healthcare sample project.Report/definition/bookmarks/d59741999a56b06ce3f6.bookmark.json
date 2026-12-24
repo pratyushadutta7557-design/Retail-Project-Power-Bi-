@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset Workforce",
+  "name": "d59741999a56b06ce3f6",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "dbd6b681b90bd8ad990c",
+      "ae841e64d151ded1074d"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "4343aca94e69644ace25cebf",
+    "sections": {
+      "4343aca94e69644ace25cebf": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

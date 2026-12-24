@@ -1,0 +1,66 @@
+table DimGLAccount
+	lineageTag: 86474f2a-c911-49a3-b6fe-eb5cf3ee628c
+
+	column GLAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 63862049-e85b-4b5e-8c36-dbf417e66c61
+		summarizeBy: none
+		sourceColumn: GLAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLAccountCode
+		dataType: int64
+		formatString: 0
+		lineageTag: 454eae64-69ff-49fe-bb1d-7396ecefbb7f
+		summarizeBy: none
+		sourceColumn: GLAccountCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLAccountName
+		dataType: string
+		lineageTag: 0db0ae86-923b-4f9f-ab78-377522bcf850
+		summarizeBy: none
+		sourceColumn: GLAccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountType
+		dataType: string
+		lineageTag: e158eef7-b661-4ff3-a2cc-2134175bf961
+		summarizeBy: none
+		sourceColumn: AccountType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PLGroup
+		dataType: string
+		lineageTag: 9ac61613-cf88-47f5-b96f-96e2b0952209
+		summarizeBy: none
+		sourceColumn: PLGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariableCostFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 018867b1-e005-45e5-ac89-6c62183593ce
+		summarizeBy: none
+		sourceColumn: VariableCostFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimGLAccount = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\DimGLAccount.csv"), [Delimiter = ",", Columns = 6, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"GLAccountKey", Int64.Type}, {"GLAccountCode", Int64.Type}, {"GLAccountName", type text}, {"AccountType", type text}, {"PLGroup", type text}, {"VariableCostFlag", type logical}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

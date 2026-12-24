@@ -1,0 +1,11 @@
+ProductCategoryKey,ProductCategory,CategoryGroup
+1,Generic medications,Pharmacy
+2,Specialty medications,Pharmacy
+3,Injectables & IV,Pharmacy
+4,Surgical implants,Medical supplies
+5,Surgical consumables,Medical supplies
+6,Diagnostic supplies,Medical supplies
+7,General medical supplies,Medical supplies
+8,PPE & infection control,Medical supplies
+9,Lab reagents,Medical supplies
+10,Medical equipment supplies,Medical supplies

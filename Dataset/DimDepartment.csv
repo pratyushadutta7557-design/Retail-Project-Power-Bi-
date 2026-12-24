@@ -1,0 +1,181 @@
+DepartmentKey,DepartmentID,FacilityKey,DepartmentName,ServiceLine,DepartmentCategory,CostCenterCode
+1,H01-D01,1,General Medicine,General Medicine,Clinical,CC-01-01
+2,H01-D02,1,Cardiology,Cardiology,Clinical,CC-01-02
+3,H01-D03,1,Orthopedics,Orthopedics,Clinical,CC-01-03
+4,H01-D04,1,Oncology,Oncology,Clinical,CC-01-04
+5,H01-D05,1,Neurology,Neurology,Clinical,CC-01-05
+6,H01-D06,1,General Surgery,General Surgery,Clinical,CC-01-06
+7,H01-D07,1,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-01-07
+8,H01-D08,1,Pediatrics,Pediatrics,Clinical,CC-01-08
+9,H01-D09,1,Intensive Care,Intensive Care,Clinical,CC-01-09
+10,H01-D10,1,Nephrology,Nephrology,Clinical,CC-01-10
+11,H01-D11,1,Behavioral Health,Behavioral Health,Clinical,CC-01-11
+12,H01-D12,1,Rehabilitation,Rehabilitation,Clinical,CC-01-12
+13,H01-D13,1,Emergency Medicine,Emergency Medicine,Emergency,CC-01-13
+14,H01-D14,1,Administration & Support,Administration & Support,Support,CC-01-14
+15,H02-D01,2,General Medicine,General Medicine,Clinical,CC-02-01
+16,H02-D02,2,Cardiology,Cardiology,Clinical,CC-02-02
+17,H02-D03,2,Orthopedics,Orthopedics,Clinical,CC-02-03
+18,H02-D04,2,Oncology,Oncology,Clinical,CC-02-04
+19,H02-D05,2,Neurology,Neurology,Clinical,CC-02-05
+20,H02-D06,2,General Surgery,General Surgery,Clinical,CC-02-06
+21,H02-D07,2,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-02-07
+22,H02-D08,2,Pediatrics,Pediatrics,Clinical,CC-02-08
+23,H02-D09,2,Intensive Care,Intensive Care,Clinical,CC-02-09
+24,H02-D10,2,Nephrology,Nephrology,Clinical,CC-02-10
+25,H02-D12,2,Rehabilitation,Rehabilitation,Clinical,CC-02-12
+26,H02-D13,2,Emergency Medicine,Emergency Medicine,Emergency,CC-02-13
+27,H02-D14,2,Administration & Support,Administration & Support,Support,CC-02-14
+28,H03-D01,3,General Medicine,General Medicine,Clinical,CC-03-01
+29,H03-D02,3,Cardiology,Cardiology,Clinical,CC-03-02
+30,H03-D03,3,Orthopedics,Orthopedics,Clinical,CC-03-03
+31,H03-D06,3,General Surgery,General Surgery,Clinical,CC-03-06
+32,H03-D07,3,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-03-07
+33,H03-D08,3,Pediatrics,Pediatrics,Clinical,CC-03-08
+34,H03-D09,3,Intensive Care,Intensive Care,Clinical,CC-03-09
+35,H03-D10,3,Nephrology,Nephrology,Clinical,CC-03-10
+36,H03-D13,3,Emergency Medicine,Emergency Medicine,Emergency,CC-03-13
+37,H03-D14,3,Administration & Support,Administration & Support,Support,CC-03-14
+38,H04-D01,4,General Medicine,General Medicine,Clinical,CC-04-01
+39,H04-D02,4,Cardiology,Cardiology,Clinical,CC-04-02
+40,H04-D03,4,Orthopedics,Orthopedics,Clinical,CC-04-03
+41,H04-D04,4,Oncology,Oncology,Clinical,CC-04-04
+42,H04-D05,4,Neurology,Neurology,Clinical,CC-04-05
+43,H04-D06,4,General Surgery,General Surgery,Clinical,CC-04-06
+44,H04-D07,4,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-04-07
+45,H04-D08,4,Pediatrics,Pediatrics,Clinical,CC-04-08
+46,H04-D09,4,Intensive Care,Intensive Care,Clinical,CC-04-09
+47,H04-D10,4,Nephrology,Nephrology,Clinical,CC-04-10
+48,H04-D11,4,Behavioral Health,Behavioral Health,Clinical,CC-04-11
+49,H04-D12,4,Rehabilitation,Rehabilitation,Clinical,CC-04-12
+50,H04-D13,4,Emergency Medicine,Emergency Medicine,Emergency,CC-04-13
+51,H04-D14,4,Administration & Support,Administration & Support,Support,CC-04-14
+52,H05-D01,5,General Medicine,General Medicine,Clinical,CC-05-01
+53,H05-D02,5,Cardiology,Cardiology,Clinical,CC-05-02
+54,H05-D03,5,Orthopedics,Orthopedics,Clinical,CC-05-03
+55,H05-D04,5,Oncology,Oncology,Clinical,CC-05-04
+56,H05-D05,5,Neurology,Neurology,Clinical,CC-05-05
+57,H05-D06,5,General Surgery,General Surgery,Clinical,CC-05-06
+58,H05-D07,5,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-05-07
+59,H05-D08,5,Pediatrics,Pediatrics,Clinical,CC-05-08
+60,H05-D09,5,Intensive Care,Intensive Care,Clinical,CC-05-09
+61,H05-D10,5,Nephrology,Nephrology,Clinical,CC-05-10
+62,H05-D12,5,Rehabilitation,Rehabilitation,Clinical,CC-05-12
+63,H05-D13,5,Emergency Medicine,Emergency Medicine,Emergency,CC-05-13
+64,H05-D14,5,Administration & Support,Administration & Support,Support,CC-05-14
+65,H06-D01,6,General Medicine,General Medicine,Clinical,CC-06-01
+66,H06-D02,6,Cardiology,Cardiology,Clinical,CC-06-02
+67,H06-D03,6,Orthopedics,Orthopedics,Clinical,CC-06-03
+68,H06-D06,6,General Surgery,General Surgery,Clinical,CC-06-06
+69,H06-D07,6,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-06-07
+70,H06-D08,6,Pediatrics,Pediatrics,Clinical,CC-06-08
+71,H06-D09,6,Intensive Care,Intensive Care,Clinical,CC-06-09
+72,H06-D10,6,Nephrology,Nephrology,Clinical,CC-06-10
+73,H06-D13,6,Emergency Medicine,Emergency Medicine,Emergency,CC-06-13
+74,H06-D14,6,Administration & Support,Administration & Support,Support,CC-06-14
+75,H07-D01,7,General Medicine,General Medicine,Clinical,CC-07-01
+76,H07-D02,7,Cardiology,Cardiology,Clinical,CC-07-02
+77,H07-D03,7,Orthopedics,Orthopedics,Clinical,CC-07-03
+78,H07-D04,7,Oncology,Oncology,Clinical,CC-07-04
+79,H07-D05,7,Neurology,Neurology,Clinical,CC-07-05
+80,H07-D06,7,General Surgery,General Surgery,Clinical,CC-07-06
+81,H07-D07,7,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-07-07
+82,H07-D08,7,Pediatrics,Pediatrics,Clinical,CC-07-08
+83,H07-D09,7,Intensive Care,Intensive Care,Clinical,CC-07-09
+84,H07-D10,7,Nephrology,Nephrology,Clinical,CC-07-10
+85,H07-D11,7,Behavioral Health,Behavioral Health,Clinical,CC-07-11
+86,H07-D12,7,Rehabilitation,Rehabilitation,Clinical,CC-07-12
+87,H07-D13,7,Emergency Medicine,Emergency Medicine,Emergency,CC-07-13
+88,H07-D14,7,Administration & Support,Administration & Support,Support,CC-07-14
+89,H08-D01,8,General Medicine,General Medicine,Clinical,CC-08-01
+90,H08-D02,8,Cardiology,Cardiology,Clinical,CC-08-02
+91,H08-D03,8,Orthopedics,Orthopedics,Clinical,CC-08-03
+92,H08-D04,8,Oncology,Oncology,Clinical,CC-08-04
+93,H08-D05,8,Neurology,Neurology,Clinical,CC-08-05
+94,H08-D06,8,General Surgery,General Surgery,Clinical,CC-08-06
+95,H08-D07,8,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-08-07
+96,H08-D08,8,Pediatrics,Pediatrics,Clinical,CC-08-08
+97,H08-D09,8,Intensive Care,Intensive Care,Clinical,CC-08-09
+98,H08-D10,8,Nephrology,Nephrology,Clinical,CC-08-10
+99,H08-D12,8,Rehabilitation,Rehabilitation,Clinical,CC-08-12
+100,H08-D13,8,Emergency Medicine,Emergency Medicine,Emergency,CC-08-13
+101,H08-D14,8,Administration & Support,Administration & Support,Support,CC-08-14
+102,H09-D01,9,General Medicine,General Medicine,Clinical,CC-09-01
+103,H09-D02,9,Cardiology,Cardiology,Clinical,CC-09-02
+104,H09-D03,9,Orthopedics,Orthopedics,Clinical,CC-09-03
+105,H09-D06,9,General Surgery,General Surgery,Clinical,CC-09-06
+106,H09-D07,9,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-09-07
+107,H09-D08,9,Pediatrics,Pediatrics,Clinical,CC-09-08
+108,H09-D09,9,Intensive Care,Intensive Care,Clinical,CC-09-09
+109,H09-D10,9,Nephrology,Nephrology,Clinical,CC-09-10
+110,H09-D13,9,Emergency Medicine,Emergency Medicine,Emergency,CC-09-13
+111,H09-D14,9,Administration & Support,Administration & Support,Support,CC-09-14
+112,H10-D01,10,General Medicine,General Medicine,Clinical,CC-10-01
+113,H10-D02,10,Cardiology,Cardiology,Clinical,CC-10-02
+114,H10-D03,10,Orthopedics,Orthopedics,Clinical,CC-10-03
+115,H10-D04,10,Oncology,Oncology,Clinical,CC-10-04
+116,H10-D05,10,Neurology,Neurology,Clinical,CC-10-05
+117,H10-D06,10,General Surgery,General Surgery,Clinical,CC-10-06
+118,H10-D07,10,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-10-07
+119,H10-D08,10,Pediatrics,Pediatrics,Clinical,CC-10-08
+120,H10-D09,10,Intensive Care,Intensive Care,Clinical,CC-10-09
+121,H10-D10,10,Nephrology,Nephrology,Clinical,CC-10-10
+122,H10-D12,10,Rehabilitation,Rehabilitation,Clinical,CC-10-12
+123,H10-D13,10,Emergency Medicine,Emergency Medicine,Emergency,CC-10-13
+124,H10-D14,10,Administration & Support,Administration & Support,Support,CC-10-14
+125,H11-D01,11,General Medicine,General Medicine,Clinical,CC-11-01
+126,H11-D02,11,Cardiology,Cardiology,Clinical,CC-11-02
+127,H11-D03,11,Orthopedics,Orthopedics,Clinical,CC-11-03
+128,H11-D04,11,Oncology,Oncology,Clinical,CC-11-04
+129,H11-D05,11,Neurology,Neurology,Clinical,CC-11-05
+130,H11-D06,11,General Surgery,General Surgery,Clinical,CC-11-06
+131,H11-D07,11,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-11-07
+132,H11-D08,11,Pediatrics,Pediatrics,Clinical,CC-11-08
+133,H11-D09,11,Intensive Care,Intensive Care,Clinical,CC-11-09
+134,H11-D10,11,Nephrology,Nephrology,Clinical,CC-11-10
+135,H11-D12,11,Rehabilitation,Rehabilitation,Clinical,CC-11-12
+136,H11-D13,11,Emergency Medicine,Emergency Medicine,Emergency,CC-11-13
+137,H11-D14,11,Administration & Support,Administration & Support,Support,CC-11-14
+138,H12-D01,12,General Medicine,General Medicine,Clinical,CC-12-01
+139,H12-D02,12,Cardiology,Cardiology,Clinical,CC-12-02
+140,H12-D03,12,Orthopedics,Orthopedics,Clinical,CC-12-03
+141,H12-D06,12,General Surgery,General Surgery,Clinical,CC-12-06
+142,H12-D07,12,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-12-07
+143,H12-D08,12,Pediatrics,Pediatrics,Clinical,CC-12-08
+144,H12-D09,12,Intensive Care,Intensive Care,Clinical,CC-12-09
+145,H12-D10,12,Nephrology,Nephrology,Clinical,CC-12-10
+146,H12-D13,12,Emergency Medicine,Emergency Medicine,Emergency,CC-12-13
+147,H12-D14,12,Administration & Support,Administration & Support,Support,CC-12-14
+148,H13-D01,13,General Medicine,General Medicine,Clinical,CC-13-01
+149,H13-D02,13,Cardiology,Cardiology,Clinical,CC-13-02
+150,H13-D03,13,Orthopedics,Orthopedics,Clinical,CC-13-03
+151,H13-D04,13,Oncology,Oncology,Clinical,CC-13-04
+152,H13-D05,13,Neurology,Neurology,Clinical,CC-13-05
+153,H13-D06,13,General Surgery,General Surgery,Clinical,CC-13-06
+154,H13-D07,13,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-13-07
+155,H13-D08,13,Pediatrics,Pediatrics,Clinical,CC-13-08
+156,H13-D09,13,Intensive Care,Intensive Care,Clinical,CC-13-09
+157,H13-D10,13,Nephrology,Nephrology,Clinical,CC-13-10
+158,H13-D12,13,Rehabilitation,Rehabilitation,Clinical,CC-13-12
+159,H13-D13,13,Emergency Medicine,Emergency Medicine,Emergency,CC-13-13
+160,H13-D14,13,Administration & Support,Administration & Support,Support,CC-13-14
+161,H14-D01,14,General Medicine,General Medicine,Clinical,CC-14-01
+162,H14-D02,14,Cardiology,Cardiology,Clinical,CC-14-02
+163,H14-D03,14,Orthopedics,Orthopedics,Clinical,CC-14-03
+164,H14-D06,14,General Surgery,General Surgery,Clinical,CC-14-06
+165,H14-D07,14,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-14-07
+166,H14-D08,14,Pediatrics,Pediatrics,Clinical,CC-14-08
+167,H14-D09,14,Intensive Care,Intensive Care,Clinical,CC-14-09
+168,H14-D10,14,Nephrology,Nephrology,Clinical,CC-14-10
+169,H14-D13,14,Emergency Medicine,Emergency Medicine,Emergency,CC-14-13
+170,H14-D14,14,Administration & Support,Administration & Support,Support,CC-14-14
+171,H15-D01,15,General Medicine,General Medicine,Clinical,CC-15-01
+172,H15-D02,15,Cardiology,Cardiology,Clinical,CC-15-02
+173,H15-D03,15,Orthopedics,Orthopedics,Clinical,CC-15-03
+174,H15-D06,15,General Surgery,General Surgery,Clinical,CC-15-06
+175,H15-D07,15,Obstetrics & Gynecology,Obstetrics & Gynecology,Clinical,CC-15-07
+176,H15-D08,15,Pediatrics,Pediatrics,Clinical,CC-15-08
+177,H15-D09,15,Intensive Care,Intensive Care,Clinical,CC-15-09
+178,H15-D10,15,Nephrology,Nephrology,Clinical,CC-15-10
+179,H15-D13,15,Emergency Medicine,Emergency Medicine,Emergency,CC-15-13
+180,H15-D14,15,Administration & Support,Administration & Support,Support,CC-15-14

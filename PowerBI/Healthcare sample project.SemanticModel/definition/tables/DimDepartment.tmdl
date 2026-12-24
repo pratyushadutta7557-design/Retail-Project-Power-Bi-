@@ -1,0 +1,83 @@
+table DimDepartment
+	lineageTag: 7a962081-1454-4a13-b58c-06053bdd7aa1
+
+	column DepartmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d4ef27d5-453c-4c84-a3d9-83d14fbecf48
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentID
+		dataType: string
+		lineageTag: 0dc0e24f-7542-4f4f-ba2e-992fa5efbb68
+		summarizeBy: none
+		sourceColumn: DepartmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: b21c2d79-e2ce-4de8-8446-6d890a457a98
+		summarizeBy: count
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentName
+		dataType: string
+		lineageTag: 72bab4eb-6b5e-486a-92e9-9f86d0f85c0a
+		summarizeBy: none
+		sourceColumn: DepartmentName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceLine
+		dataType: string
+		lineageTag: 2053df7f-7256-4be5-9158-898f89023660
+		summarizeBy: none
+		sourceColumn: ServiceLine
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentCategory
+		dataType: string
+		lineageTag: 6d50abf8-96bc-4be6-9e5e-8fc4452b76f5
+		summarizeBy: none
+		sourceColumn: DepartmentCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostCenterCode
+		dataType: string
+		lineageTag: 7a5648df-5159-458b-9eb1-50f303d11e25
+		summarizeBy: none
+		sourceColumn: CostCenterCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdmissionGroup = SWITCH ( [ServiceLine], "General Medicine", "General medicine", "Cardiology", "Cardiology", "General Surgery", "General surgery", "Orthopedics", "Orthopedics", "Obstetrics & Gynecology", "OB/GYN", "Other lines" )
+		lineageTag: d3570517-74f1-4288-8513-574117c3b813
+		summarizeBy: none
+		sortByColumn: AdmissionOrder
+
+	column AdmissionOrder = SWITCH ( [ServiceLine], "General Medicine", 1, "Cardiology", 2, "General Surgery", 3, "Orthopedics", 4, "Obstetrics & Gynecology", 5, 6 )
+		isHidden
+		lineageTag: 371f41ab-3806-4378-aa58-2c1f13341505
+		summarizeBy: none
+
+	partition DimDepartment = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\DimDepartment.csv"), [Delimiter = ",", Columns = 7, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DepartmentKey", Int64.Type}, {"DepartmentID", type text}, {"FacilityKey", Int64.Type}, {"DepartmentName", type text}, {"ServiceLine", type text}, {"DepartmentCategory", type text}, {"CostCenterCode", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Healthcare360",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Healthcare360",
+          "path": "BaseThemes/Healthcare360.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "01_Executive_Overview_Template2569795888661629.png",
+          "path": "01_Executive_Overview_Template2569795888661629.png",
+          "type": "Image"
+        },
+        {
+          "name": "02_Financial_Performance_Templ27868323587058474.png",
+          "path": "02_Financial_Performance_Templ27868323587058474.png",
+          "type": "Image"
+        },
+        {
+          "name": "03_Revenue_Cycle_Template06247227953705192.png",
+          "path": "03_Revenue_Cycle_Template06247227953705192.png",
+          "type": "Image"
+        },
+        {
+          "name": "04_Patient_&_Admission_Templat029674873485160957.png",
+          "path": "04_Patient_&_Admission_Templat029674873485160957.png",
+          "type": "Image"
+        },
+        {
+          "name": "05_Emergency_Department_Templa8195501054962121.png",
+          "path": "05_Emergency_Department_Templa8195501054962121.png",
+          "type": "Image"
+        },
+        {
+          "name": "06_Bed_&_Capacity_Template6361264521280731.png",
+          "path": "06_Bed_&_Capacity_Template6361264521280731.png",
+          "type": "Image"
+        },
+        {
+          "name": "07_Clinical_Quality_Template43230773831714164.png",
+          "path": "07_Clinical_Quality_Template43230773831714164.png",
+          "type": "Image"
+        },
+        {
+          "name": "08_Workforce_&_Staffing_Templa15220179739310136.png",
+          "path": "08_Workforce_&_Staffing_Templa15220179739310136.png",
+          "type": "Image"
+        },
+        {
+          "name": "09_Surgery_&_OR_Template4502614785372796.png",
+          "path": "09_Surgery_&_OR_Template4502614785372796.png",
+          "type": "Image"
+        },
+        {
+          "name": "10_Pharmacy_&_Supply_Template6459993059964474.png",
+          "path": "10_Pharmacy_&_Supply_Template6459993059964474.png",
+          "type": "Image"
+        },
+        {
+          "name": "hc360-filter-icon-20483765972047077478.png",
+          "path": "hc360-filter-icon-20483765972047077478.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

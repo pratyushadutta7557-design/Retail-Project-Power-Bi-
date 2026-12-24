@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset 02 Financial",
+  "name": "8abb3822b0381ec401b3",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "ada101bbe1241f6a1c14",
+      "0a99fdbbb49a42f823a1"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "7266ca624ce84386a4e592f4",
+    "sections": {
+      "7266ca624ce84386a4e592f4": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

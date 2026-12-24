@@ -1,0 +1,61 @@
+UserEmail,FacilityKey,Role,IsActive
+executive@healthcare.example,1,Executive,True
+finance@healthcare.example,1,Finance,True
+southeast@healthcare.example,1,Regional Manager,True
+hospital01@healthcare.example,1,Hospital Manager,True
+executive@healthcare.example,2,Executive,True
+finance@healthcare.example,2,Finance,True
+southeast@healthcare.example,2,Regional Manager,True
+hospital02@healthcare.example,2,Hospital Manager,True
+executive@healthcare.example,3,Executive,True
+finance@healthcare.example,3,Finance,True
+southeast@healthcare.example,3,Regional Manager,True
+hospital03@healthcare.example,3,Hospital Manager,True
+executive@healthcare.example,4,Executive,True
+finance@healthcare.example,4,Finance,True
+southwest@healthcare.example,4,Regional Manager,True
+hospital04@healthcare.example,4,Hospital Manager,True
+executive@healthcare.example,5,Executive,True
+finance@healthcare.example,5,Finance,True
+southwest@healthcare.example,5,Regional Manager,True
+hospital05@healthcare.example,5,Hospital Manager,True
+executive@healthcare.example,6,Executive,True
+finance@healthcare.example,6,Finance,True
+southwest@healthcare.example,6,Regional Manager,True
+hospital06@healthcare.example,6,Hospital Manager,True
+executive@healthcare.example,7,Executive,True
+finance@healthcare.example,7,Finance,True
+central@healthcare.example,7,Regional Manager,True
+hospital07@healthcare.example,7,Hospital Manager,True
+executive@healthcare.example,8,Executive,True
+finance@healthcare.example,8,Finance,True
+central@healthcare.example,8,Regional Manager,True
+hospital08@healthcare.example,8,Hospital Manager,True
+executive@healthcare.example,9,Executive,True
+finance@healthcare.example,9,Finance,True
+central@healthcare.example,9,Regional Manager,True
+hospital09@healthcare.example,9,Hospital Manager,True
+executive@healthcare.example,10,Executive,True
+finance@healthcare.example,10,Finance,True
+northeast@healthcare.example,10,Regional Manager,True
+hospital10@healthcare.example,10,Hospital Manager,True
+executive@healthcare.example,11,Executive,True
+finance@healthcare.example,11,Finance,True
+northeast@healthcare.example,11,Regional Manager,True
+hospital11@healthcare.example,11,Hospital Manager,True
+executive@healthcare.example,12,Executive,True
+finance@healthcare.example,12,Finance,True
+northeast@healthcare.example,12,Regional Manager,True
+hospital12@healthcare.example,12,Hospital Manager,True
+executive@healthcare.example,13,Executive,True
+finance@healthcare.example,13,Finance,True
+west@healthcare.example,13,Regional Manager,True
+hospital13@healthcare.example,13,Hospital Manager,True
+executive@healthcare.example,14,Executive,True
+finance@healthcare.example,14,Finance,True
+west@healthcare.example,14,Regional Manager,True
+hospital14@healthcare.example,14,Hospital Manager,True
+executive@healthcare.example,15,Executive,True
+finance@healthcare.example,15,Finance,True
+west@healthcare.example,15,Regional Manager,True
+hospital15@healthcare.example,15,Hospital Manager,True

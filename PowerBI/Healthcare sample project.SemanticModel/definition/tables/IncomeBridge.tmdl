@@ -1,0 +1,21 @@
+table IncomeBridge
+	isHidden
+	lineageTag: 6a37f950-d063-4ab8-914c-770244bbe186
+
+	column Stage
+		lineageTag: c0d24f02-4831-4872-bf58-ba5842a6f35c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+		sortByColumn: Ordinal
+
+	column Ordinal
+		lineageTag: 1c37d269-1863-479a-b62d-ef137aa01a9d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordinal]
+
+	partition IncomeBridge = calculated
+		mode: import
+		source = DATATABLE ( "Stage", STRING, "Ordinal", INTEGER, { { "Plan", 1 }, { "Revenue", 2 }, { "Labor", 3 }, { "Supply", 4 }, { "Other", 5 } } )
+

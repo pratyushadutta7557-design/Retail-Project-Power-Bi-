@@ -1,0 +1,16 @@
+FacilityKey,FacilityID,FacilityName,City,StateCode,Region,HospitalType,LicensedBeds,BaselineStaffedBeds,Country
+1,H01,Cedar Harbor Medical,Atlanta,GA,Southeast,Tertiary,350,300,USA
+2,H02,Magnolia Ridge Hospital,Tampa,FL,Southeast,Community,240,200,USA
+3,H03,Palmetto Valley Hospital,Greenville,SC,Southeast,Small acute,120,100,USA
+4,H04,Mesa Crest Medical,Dallas,TX,Southwest,Tertiary,350,300,USA
+5,H05,Canyon Willow Hospital,Phoenix,AZ,Southwest,Community,240,200,USA
+6,H06,Rio Vista Acute Care,El Paso,TX,Southwest,Small acute,120,100,USA
+7,H07,Prairie Summit Medical,Kansas City,MO,Central,Tertiary,350,300,USA
+8,H08,Lake Meridian Hospital,Indianapolis,IN,Central,Community,240,200,USA
+9,H09,Oakfield Acute Care,Wichita,KS,Central,Small acute,120,100,USA
+10,H10,Maple Cross Hospital,Hartford,CT,Northeast,Community,240,200,USA
+11,H11,Pinebridge Hospital,Albany,NY,Northeast,Community,240,200,USA
+12,H12,Birch Valley Acute Care,Scranton,PA,Northeast,Small acute,120,100,USA
+13,H13,Pacific Ridge Hospital,Sacramento,CA,West,Community,240,200,USA
+14,H14,Cascade Meadow Hospital,Spokane,WA,West,Small acute,120,100,USA
+15,H15,Silver Basin Acute Care,Reno,NV,West,Small acute,120,100,USA

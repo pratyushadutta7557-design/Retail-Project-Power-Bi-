@@ -1,0 +1,21 @@
+table IncomeStatement
+	isHidden
+	lineageTag: 2ae12f68-f2b4-4bc9-88d9-560015353a95
+
+	column Account
+		lineageTag: 7bd83676-6b65-4937-9c78-8c5fd2b7734c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Account]
+		sortByColumn: Ordinal
+
+	column Ordinal
+		lineageTag: 24463b3e-5a7c-4394-9eef-33d6c7a04f53
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ordinal]
+
+	partition IncomeStatement = calculated
+		mode: import
+		source = DATATABLE ( "Account", STRING, "Ordinal", INTEGER, { { "Net patient revenue", 1 }, { "Other revenue", 2 }, { "Labor and benefits", 3 }, { "Supplies and meds", 4 }, { "Other costs and D&A", 5 } } )
+

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Reset 01 Executive",
+  "name": "26c213b1190ecea9ab89",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "a351e88cb263a4cc23e6",
+      "9521699f52cc1e9388d9"
+    ],
+    "suppressActiveSection": true,
+    "suppressDisplay": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "54fdf565e8815321a30ba4db",
+    "sections": {
+      "54fdf565e8815321a30ba4db": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

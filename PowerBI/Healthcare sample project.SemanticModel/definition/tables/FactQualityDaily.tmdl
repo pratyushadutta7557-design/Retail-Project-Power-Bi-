@@ -1,0 +1,222 @@
+table FactQualityDaily
+	lineageTag: 12097872-0f2d-454d-857c-1d8d96430a32
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0156b247-219a-4186-a68c-9bd987d7774e
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dc01b6cf-b75b-4555-9590-c570dff7a7a0
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fd972b22-266a-4945-b898-5fc79212d782
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleReadmissionDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a67568d-c2ed-4704-981d-018c6cd7cbdc
+		summarizeBy: sum
+		sourceColumn: EligibleReadmissionDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReadmissionCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 1caf6b54-e720-4b88-a6de-e40b7cbac8da
+		summarizeBy: sum
+		sourceColumn: ReadmissionCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column InpatientDeaths
+		dataType: int64
+		formatString: 0
+		lineageTag: a3921235-854d-463f-97e4-1de679243f42
+		summarizeBy: sum
+		sourceColumn: InpatientDeaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleMortalityDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: ad47749f-3fea-442d-acd2-a645777efa0a
+		summarizeBy: sum
+		sourceColumn: EligibleMortalityDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientFalls
+		dataType: int64
+		formatString: 0
+		lineageTag: b4241501-cf61-4b2d-af23-69de7558655e
+		summarizeBy: sum
+		sourceColumn: PatientFalls
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 645d6d90-f575-427e-aba4-82c5d1cda742
+		summarizeBy: sum
+		sourceColumn: PatientDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLABSIEvents
+		dataType: int64
+		formatString: 0
+		lineageTag: 7598f5e7-e337-42b1-b8c8-9fa340ffa15d
+		summarizeBy: sum
+		sourceColumn: CLABSIEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentralLineDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cacc2b9-f9c2-43aa-9403-cb1f8ab3661e
+		summarizeBy: sum
+		sourceColumn: CentralLineDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAUTIEvents
+		dataType: int64
+		formatString: 0
+		lineageTag: 54a7889f-0b28-4970-902d-54a49f4d60f3
+		summarizeBy: sum
+		sourceColumn: CAUTIEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column CatheterDays
+		dataType: int64
+		formatString: 0
+		lineageTag: bc32fd75-7bb3-4514-b532-199dc614c9c5
+		summarizeBy: sum
+		sourceColumn: CatheterDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurgicalSiteInfections
+		dataType: int64
+		formatString: 0
+		lineageTag: 3335e3b5-7b85-439e-b65d-dc9316f3dbe9
+		summarizeBy: sum
+		sourceColumn: SurgicalSiteInfections
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleProcedures
+		dataType: int64
+		formatString: 0
+		lineageTag: 948643a9-8ccb-469b-9b90-8d04a8d57053
+		summarizeBy: sum
+		sourceColumn: EligibleProcedures
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicationErrors
+		dataType: int64
+		formatString: 0
+		lineageTag: c33f039f-fc21-46f9-a750-560879b4dbc8
+		summarizeBy: sum
+		sourceColumn: MedicationErrors
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicationAdministrations
+		dataType: int64
+		formatString: 0
+		lineageTag: 267315ec-05fc-4c42-85d5-d0aa4af13a92
+		summarizeBy: sum
+		sourceColumn: MedicationAdministrations
+
+		annotation SummarizationSetBy = Automatic
+
+	column SepsisEligibleCases
+		dataType: int64
+		formatString: 0
+		lineageTag: 49dc07e9-b217-46de-9d89-65e4bfcd4f4f
+		summarizeBy: sum
+		sourceColumn: SepsisEligibleCases
+
+		annotation SummarizationSetBy = Automatic
+
+	column SepsisCompliantCases
+		dataType: int64
+		formatString: 0
+		lineageTag: c27b19c9-c293-4750-b3ab-75d6e50d1150
+		summarizeBy: sum
+		sourceColumn: SepsisCompliantCases
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyInvitations
+		dataType: int64
+		formatString: 0
+		lineageTag: c7446a65-65ba-49a2-8ce8-04aca421d490
+		summarizeBy: sum
+		sourceColumn: SurveyInvitations
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyResponses
+		dataType: int64
+		formatString: 0
+		lineageTag: 81eece9a-c359-48bc-a584-b12bc3244714
+		summarizeBy: sum
+		sourceColumn: SurveyResponses
+
+		annotation SummarizationSetBy = Automatic
+
+	column TopBoxResponses
+		dataType: int64
+		formatString: 0
+		lineageTag: 11d42fb5-3c52-487f-b963-f2ef042c9553
+		summarizeBy: sum
+		sourceColumn: TopBoxResponses
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleSurveyAnswers
+		dataType: int64
+		formatString: 0
+		lineageTag: 45a5f0bb-20bd-43b6-a93c-c253e94e5624
+		summarizeBy: sum
+		sourceColumn: EligibleSurveyAnswers
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactQualityDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactQualityDaily.csv"), [Delimiter = ",", Columns = 23, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"DepartmentKey", Int64.Type}, {"EligibleReadmissionDischarges", Int64.Type}, {"ReadmissionCount", Int64.Type}, {"InpatientDeaths", Int64.Type}, {"EligibleMortalityDischarges", Int64.Type}, {"PatientFalls", Int64.Type}, {"PatientDays", Int64.Type}, {"CLABSIEvents", Int64.Type}, {"CentralLineDays", Int64.Type}, {"CAUTIEvents", Int64.Type}, {"CatheterDays", Int64.Type}, {"SurgicalSiteInfections", Int64.Type}, {"EligibleProcedures", Int64.Type}, {"MedicationErrors", Int64.Type}, {"MedicationAdministrations", Int64.Type}, {"SepsisEligibleCases", Int64.Type}, {"SepsisCompliantCases", Int64.Type}, {"SurveyInvitations", Int64.Type}, {"SurveyResponses", Int64.Type}, {"TopBoxResponses", Int64.Type}, {"EligibleSurveyAnswers", Int64.Type}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,305 @@
+table FactRevenueCycleDaily
+	lineageTag: c642c054-d4dd-4664-a7c1-621c54f86f81
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 199feb0b-9028-4fb5-89c9-710ac10b1580
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b74b55c-3d2d-42cc-a6ae-9d05c25757c7
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fd695476-92d3-432e-94b4-b3ef70e1352a
+		summarizeBy: none
+		sourceColumn: PayerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossCharges
+		dataType: double
+		lineageTag: 116c639a-dbf7-456f-870a-ad9013f81166
+		summarizeBy: sum
+		sourceColumn: GrossCharges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SubmittedClaimCount
+		dataType: int64
+		formatString: 0
+		lineageTag: bb265042-c47f-4f32-93c1-397a05cd38a5
+		summarizeBy: sum
+		sourceColumn: SubmittedClaimCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdjudicatedClaimCount
+		dataType: int64
+		formatString: 0
+		lineageTag: b43c68b9-71ae-414d-b0ba-5cdb401121b1
+		summarizeBy: sum
+		sourceColumn: AdjudicatedClaimCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeniedClaimCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 03ddc7d6-46ab-4b69-aa58-24e814778000
+		summarizeBy: sum
+		sourceColumn: DeniedClaimCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeniedAmount
+		dataType: double
+		lineageTag: 0614e305-6aec-4f9d-9f79-15065698537d
+		summarizeBy: sum
+		sourceColumn: DeniedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CleanClaimCount
+		dataType: int64
+		formatString: 0
+		lineageTag: e688a4bf-eac9-4cd5-8485-a95ad550d92c
+		summarizeBy: sum
+		sourceColumn: CleanClaimCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CleanClaimEligibleCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 624fc852-5757-4794-9776-d459c1012f46
+		summarizeBy: sum
+		sourceColumn: CleanClaimEligibleCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllowedAmount
+		dataType: double
+		lineageTag: 591c72c7-6f03-4ebb-b88b-a16b63dd2533
+		summarizeBy: sum
+		sourceColumn: AllowedAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InsurancePayments
+		dataType: double
+		lineageTag: 241c42ff-8092-4661-b352-c700a44496c2
+		summarizeBy: sum
+		sourceColumn: InsurancePayments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PatientPayments
+		dataType: double
+		lineageTag: 2aa82454-f255-48b4-af5b-564bd0891d64
+		summarizeBy: sum
+		sourceColumn: PatientPayments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ContractualAdjustments
+		dataType: double
+		lineageTag: 20d328c2-8db4-42bb-89a2-794fc33c8564
+		summarizeBy: sum
+		sourceColumn: ContractualAdjustments
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DenialWriteOffAmount
+		dataType: double
+		lineageTag: a9da3cc8-687e-4894-827d-4a995e730695
+		summarizeBy: sum
+		sourceColumn: DenialWriteOffAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DenialRecoveryAmount
+		dataType: double
+		lineageTag: 7f9e9e8d-067e-4a9e-96ae-82b915a920a2
+		summarizeBy: sum
+		sourceColumn: DenialRecoveryAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ResolvedAppealCount
+		dataType: int64
+		formatString: 0
+		lineageTag: a720d532-68ba-4c1b-868c-5df6d47bf7d7
+		summarizeBy: sum
+		sourceColumn: ResolvedAppealCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SuccessfulAppealCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 271df263-d6b0-4911-a6d1-4757f532f4ab
+		summarizeBy: sum
+		sourceColumn: SuccessfulAppealCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaturedCollectibleAmount
+		dataType: double
+		lineageTag: 6f04cf28-0c74-45fd-8024-448f8b1792d2
+		summarizeBy: sum
+		sourceColumn: MaturedCollectibleAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MaturedCohortCollections
+		dataType: double
+		lineageTag: f2f70b49-43fd-4cc7-9461-6783e91adc56
+		summarizeBy: sum
+		sourceColumn: MaturedCohortCollections
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OpeningAR
+		dataType: double
+		lineageTag: 1ca2df86-f968-427f-92fe-ef8e574bf75c
+		summarizeBy: sum
+		sourceColumn: OpeningAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OutstandingAR
+		dataType: double
+		lineageTag: 1538462b-8d4f-48e1-b374-f5b57507516b
+		summarizeBy: sum
+		sourceColumn: OutstandingAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BilledAR
+		dataType: double
+		lineageTag: 75edac17-49df-4a58-b145-576d81fa7d8c
+		summarizeBy: sum
+		sourceColumn: BilledAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnbilledAR
+		dataType: double
+		lineageTag: 9434c446-d38f-4193-acf1-59845206909d
+		summarizeBy: sum
+		sourceColumn: UnbilledAR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AR_0_30
+		dataType: double
+		lineageTag: c81ec073-bfdc-4857-a5f2-012035a6d38e
+		summarizeBy: sum
+		sourceColumn: AR_0_30
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AR_31_60
+		dataType: double
+		lineageTag: f6e2f95b-1e5d-46ad-9717-5a3a89e6d606
+		summarizeBy: sum
+		sourceColumn: AR_31_60
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AR_61_90
+		dataType: double
+		lineageTag: 6d7b32fc-2fd4-4555-a9cd-90267c02838c
+		summarizeBy: sum
+		sourceColumn: AR_61_90
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AR_91_120
+		dataType: double
+		lineageTag: dd61faae-6d64-45d1-b38f-3cdd046adc2e
+		summarizeBy: sum
+		sourceColumn: AR_91_120
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AR_120_Plus
+		dataType: double
+		lineageTag: 49ebb8f7-1d67-4e41-8526-2cc5b2701dc0
+		summarizeBy: sum
+		sourceColumn: AR_120_Plus
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DNFBBalance
+		dataType: double
+		lineageTag: 55074770-284a-4247-bc7d-0449b3e6d997
+		summarizeBy: sum
+		sourceColumn: DNFBBalance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactRevenueCycleDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactRevenueCycleDaily.csv"), [Delimiter = ",", Columns = 30, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"PayerKey", Int64.Type}, {"GrossCharges", type number}, {"SubmittedClaimCount", Int64.Type}, {"AdjudicatedClaimCount", Int64.Type}, {"DeniedClaimCount", Int64.Type}, {"DeniedAmount", type number}, {"CleanClaimCount", Int64.Type}, {"CleanClaimEligibleCount", Int64.Type}, {"AllowedAmount", type number}, {"InsurancePayments", type number}, {"PatientPayments", type number}, {"ContractualAdjustments", type number}, {"DenialWriteOffAmount", type number}, {"DenialRecoveryAmount", type number}, {"ResolvedAppealCount", Int64.Type}, {"SuccessfulAppealCount", Int64.Type}, {"MaturedCollectibleAmount", type number}, {"MaturedCohortCollections", type number}, {"OpeningAR", type number}, {"OutstandingAR", type number}, {"BilledAR", type number}, {"UnbilledAR", type number}, {"AR_0_30", type number}, {"AR_31_60", type number}, {"AR_61_90", type number}, {"AR_91_120", type number}, {"AR_120_Plus", type number}, {"DNFBBalance", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

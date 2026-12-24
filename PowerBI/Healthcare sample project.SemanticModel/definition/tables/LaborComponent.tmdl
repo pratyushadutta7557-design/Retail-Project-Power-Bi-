@@ -1,0 +1,14 @@
+table LaborComponent
+	isHidden
+	lineageTag: f0be0e69-a9f0-40c6-ad36-0b1c2e105252
+
+	column Component
+		lineageTag: 6afcca08-f046-4194-a4fe-a98195794a52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Component]
+
+	partition LaborComponent = calculated
+		mode: import
+		source = DATATABLE ( "Component", STRING, { { "Regular and benefits" }, { "Overtime (estimated)" }, { "Agency staff" } } )
+

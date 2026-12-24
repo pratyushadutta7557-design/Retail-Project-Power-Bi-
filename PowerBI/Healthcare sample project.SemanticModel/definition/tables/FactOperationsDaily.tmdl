@@ -1,0 +1,339 @@
+table FactOperationsDaily
+	lineageTag: 7ee6160f-e9cb-464b-8d1f-391c31a02d43
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5504cdcd-6fed-4270-8285-792a2473c10c
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5570248d-89c8-4d53-adb9-138a422e177a
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f26773c8-8392-49db-9fc5-b07dd7c55b67
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LicensedBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: 002739c6-67a7-4298-8c4c-c97d3e7ac1f7
+		summarizeBy: sum
+		sourceColumn: LicensedBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column StaffedBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: 62aa2908-581b-4338-a0ff-f5f4104864a4
+		summarizeBy: sum
+		sourceColumn: StaffedBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccupiedBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: 80ca3c5b-7175-4997-bb23-0b4b97cb4028
+		summarizeBy: sum
+		sourceColumn: OccupiedBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailableBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: f3aabc4c-df9e-47f5-9527-395dc78148ef
+		summarizeBy: sum
+		sourceColumn: AvailableBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column InServiceBedHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 13935e22-a902-4f17-a90a-3d134a2a341b
+		summarizeBy: sum
+		sourceColumn: InServiceBedHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccupiedBedHours
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d17f434-5520-45a2-a926-61a8594b1961
+		summarizeBy: sum
+		sourceColumn: OccupiedBedHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 0307c987-36e1-42b7-ac29-eddb163f15a7
+		summarizeBy: sum
+		sourceColumn: PatientDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column BedTurnaroundMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: ddf46176-de23-4f1d-b4a2-b9691e4c167b
+		summarizeBy: sum
+		sourceColumn: BedTurnaroundMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column BedTurnaroundCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ceb1f5b-526c-4a55-9f33-26c153c8db8e
+		summarizeBy: sum
+		sourceColumn: BedTurnaroundCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DelayedDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: f1749965-e33e-4e8a-98d7-96d24bc9c79e
+		summarizeBy: sum
+		sourceColumn: DelayedDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column EligibleDischarges
+		dataType: int64
+		formatString: 0
+		lineageTag: 3db29e30-5773-4e84-8bdb-2649de1536ae
+		summarizeBy: sum
+		sourceColumn: EligibleDischarges
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeHeadcount
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c0f75bc-977d-4788-8674-4082f7d32ba2
+		summarizeBy: sum
+		sourceColumn: EmployeeHeadcount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractedFTE
+		dataType: double
+		lineageTag: f251814e-2015-4654-91c0-3ec7b8ce3f73
+		summarizeBy: sum
+		sourceColumn: ContractedFTE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ScheduledStaffHours
+		dataType: double
+		lineageTag: ffd9fa4d-2731-4137-b0a5-1fa61d713ed0
+		summarizeBy: sum
+		sourceColumn: ScheduledStaffHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RegularHours
+		dataType: double
+		lineageTag: 5ffa36f9-a8e5-4ef0-977e-9d5077f5ac1c
+		summarizeBy: sum
+		sourceColumn: RegularHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeHours
+		dataType: double
+		lineageTag: f3b63d28-4dff-4e66-b7e6-a3425af53672
+		summarizeBy: sum
+		sourceColumn: OvertimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductiveNursingHours
+		dataType: double
+		lineageTag: ae1c367d-1783-4a01-9385-dfbffe0f80e3
+		summarizeBy: sum
+		sourceColumn: ProductiveNursingHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LaborCost
+		dataType: double
+		lineageTag: 913fb3be-441d-49fd-8218-a39433a155cf
+		summarizeBy: sum
+		sourceColumn: LaborCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AgencyStaffCost
+		dataType: double
+		lineageTag: 4c86bc7f-e14b-47cb-a0f2-de29e52171b8
+		summarizeBy: sum
+		sourceColumn: AgencyStaffCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RequiredShifts
+		dataType: int64
+		formatString: 0
+		lineageTag: 1eba5e1f-5bf0-4368-9680-4b38c5901252
+		summarizeBy: sum
+		sourceColumn: RequiredShifts
+
+		annotation SummarizationSetBy = Automatic
+
+	column FilledShifts
+		dataType: int64
+		formatString: 0
+		lineageTag: 94ac5abe-6ef5-4b66-b38c-6dfa6607a276
+		summarizeBy: sum
+		sourceColumn: FilledShifts
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledSurgeries
+		dataType: int64
+		formatString: 0
+		lineageTag: 902ff34c-40dd-4338-b61b-b5ec7a3c9e23
+		summarizeBy: sum
+		sourceColumn: ScheduledSurgeries
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompletedSurgeries
+		dataType: int64
+		formatString: 0
+		lineageTag: d46b49a5-bc1f-4bfb-a8ed-55050fc252fa
+		summarizeBy: sum
+		sourceColumn: CompletedSurgeries
+
+		annotation SummarizationSetBy = Automatic
+
+	column CancelledSurgeries
+		dataType: int64
+		formatString: 0
+		lineageTag: e08735c4-f1f9-4948-8a7c-e18dacf71f10
+		summarizeBy: sum
+		sourceColumn: CancelledSurgeries
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORAvailableMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: aaa745d4-f8a1-4e24-87ad-63a8ebeac2a8
+		summarizeBy: sum
+		sourceColumn: ORAvailableMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORUtilizedMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 43235013-b94f-4f98-a09a-c4920f56d8d5
+		summarizeBy: sum
+		sourceColumn: ORUtilizedMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstCaseCount
+		dataType: int64
+		formatString: 0
+		lineageTag: a3a9ee4b-be62-409a-b264-fb41ff184b5f
+		summarizeBy: sum
+		sourceColumn: FirstCaseCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnTimeFirstCases
+		dataType: int64
+		formatString: 0
+		lineageTag: 83f89581-2fa5-4141-8208-9dcacbde185e
+		summarizeBy: sum
+		sourceColumn: OnTimeFirstCases
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORTurnoverMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fc463fe-f32d-450e-bea9-3c9b879d05fc
+		summarizeBy: sum
+		sourceColumn: ORTurnoverMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORTurnoverCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aed0491-8d33-4b0d-8587-29505638ff19
+		summarizeBy: sum
+		sourceColumn: ORTurnoverCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurgicalRevenue
+		dataType: double
+		lineageTag: bf639626-0ab9-4567-abd3-49cb56f80b2a
+		summarizeBy: sum
+		sourceColumn: SurgicalRevenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SurgicalCost
+		dataType: double
+		lineageTag: 88dadeb9-849b-43c1-8824-32b265ea164a
+		summarizeBy: sum
+		sourceColumn: SurgicalCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactOperationsDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactOperationsDaily.csv"), [Delimiter = ",", Columns = 35, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"DepartmentKey", Int64.Type}, {"LicensedBeds", Int64.Type}, {"StaffedBeds", Int64.Type}, {"OccupiedBeds", Int64.Type}, {"AvailableBeds", Int64.Type}, {"InServiceBedHours", Int64.Type}, {"OccupiedBedHours", Int64.Type}, {"PatientDays", Int64.Type}, {"BedTurnaroundMinutes", Int64.Type}, {"BedTurnaroundCount", Int64.Type}, {"DelayedDischarges", Int64.Type}, {"EligibleDischarges", Int64.Type}, {"EmployeeHeadcount", Int64.Type}, {"ContractedFTE", type number}, {"ScheduledStaffHours", type number}, {"RegularHours", type number}, {"OvertimeHours", type number}, {"ProductiveNursingHours", type number}, {"LaborCost", type number}, {"AgencyStaffCost", type number}, {"RequiredShifts", Int64.Type}, {"FilledShifts", Int64.Type}, {"ScheduledSurgeries", Int64.Type}, {"CompletedSurgeries", Int64.Type}, {"CancelledSurgeries", Int64.Type}, {"ORAvailableMinutes", Int64.Type}, {"ORUtilizedMinutes", Int64.Type}, {"FirstCaseCount", Int64.Type}, {"OnTimeFirstCases", Int64.Type}, {"ORTurnoverMinutes", Int64.Type}, {"ORTurnoverCount", Int64.Type}, {"SurgicalRevenue", type number}, {"SurgicalCost", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

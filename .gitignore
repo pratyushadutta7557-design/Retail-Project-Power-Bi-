@@ -1,0 +1,21 @@
+# ────────────────────────────────────────────────────────────────
+# Power BI / PBIP — local settings & volatile build artifacts
+# The entire per-project .pbi/ folder is a local cache (large .abf
+# files, local user settings) and must NOT be committed.
+# Power BI Desktop recreates these folders on open.
+# ────────────────────────────────────────────────────────────────
+**/.pbi/
+
+# Power BI Desktop template / publish temp
+**/.pbixTemplate
+**/.pbip.bak
+
+# Operating-system junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / OS
+*.swp
+*~
+

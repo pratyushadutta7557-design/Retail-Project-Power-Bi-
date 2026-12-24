@@ -1,0 +1,98 @@
+table DimFacility
+	lineageTag: df31b362-7fbd-447c-99b6-21c299d1af8a
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ad619120-358c-48e4-8654-7b20c6fe919d
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityID
+		dataType: string
+		lineageTag: 9a803dbc-2bb0-4543-b68f-b6865b56b429
+		summarizeBy: none
+		sourceColumn: FacilityID
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityName
+		dataType: string
+		lineageTag: 87ed2447-0d9b-447f-a424-f9f596a94dd2
+		summarizeBy: none
+		sourceColumn: FacilityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: d39ff7cc-e2eb-410b-b336-82a38500e897
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: aaae7ba2-e728-44ce-909e-cf7dd42e1af3
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 2e9b4fb5-7189-414c-9926-29b369930b19
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalType
+		dataType: string
+		lineageTag: 5b6a660e-f79a-4023-b894-a9df9c908a5e
+		summarizeBy: none
+		sourceColumn: HospitalType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LicensedBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: c2107c68-933d-4a73-ae9a-695c0db509ce
+		summarizeBy: sum
+		sourceColumn: LicensedBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column BaselineStaffedBeds
+		dataType: int64
+		formatString: 0
+		lineageTag: bb80d43d-d636-4e26-acb9-e15381143085
+		summarizeBy: sum
+		sourceColumn: BaselineStaffedBeds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 92210c76-f5b6-4517-bbfd-792fc6e39671
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimFacility = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\DimFacility.csv"), [Delimiter = ",", Columns = 10, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"FacilityKey", Int64.Type}, {"FacilityID", type text}, {"FacilityName", type text}, {"City", type text}, {"StateCode", type text}, {"Region", type text}, {"HospitalType", type text}, {"LicensedBeds", Int64.Type}, {"BaselineStaffedBeds", Int64.Type}, {"Country", type text}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

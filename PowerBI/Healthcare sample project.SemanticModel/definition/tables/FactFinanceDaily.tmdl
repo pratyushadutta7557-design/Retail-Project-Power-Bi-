@@ -1,0 +1,91 @@
+table FactFinanceDaily
+	lineageTag: 1be4a9ab-dfb1-4db3-b777-ad16c1ed057e
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9399c0b9-7b61-44d2-8939-a30897bd3bb1
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column FacilityKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 49f7e923-9c37-4e23-bc09-aa3b4efb14a4
+		summarizeBy: none
+		sourceColumn: FacilityKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column DepartmentKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e42090e7-18fb-4393-98c8-a3086fb336b8
+		summarizeBy: none
+		sourceColumn: DepartmentKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLAccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 16baf75d-2145-4485-8dd6-0d863d4cb3c1
+		summarizeBy: none
+		sourceColumn: GLAccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualAmount
+		dataType: double
+		lineageTag: 73807967-e15d-46d3-9b90-c3ab5789d5b2
+		summarizeBy: sum
+		sourceColumn: ActualAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetAmount
+		dataType: double
+		lineageTag: 966df082-0bf2-4cfc-bf4d-0caff18b74cc
+		summarizeBy: sum
+		sourceColumn: BudgetAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DebitAmount
+		dataType: double
+		lineageTag: 03a18e61-bb8f-4f2d-91d7-e6821bad6019
+		summarizeBy: sum
+		sourceColumn: DebitAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CreditAmount
+		dataType: double
+		lineageTag: be64d370-6977-4ff9-b1c6-70a462037cf5
+		summarizeBy: sum
+		sourceColumn: CreditAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactFinanceDaily = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\ayanm\Downloads\AI SPACE\Power BI Project(Ayan)\healthcare\datasets\FactFinanceDaily.csv"), [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"FacilityKey", Int64.Type}, {"DepartmentKey", Int64.Type}, {"GLAccountKey", Int64.Type}, {"ActualAmount", type number}, {"BudgetAmount", type number}, {"DebitAmount", type number}, {"CreditAmount", type number}}, "en-US")
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

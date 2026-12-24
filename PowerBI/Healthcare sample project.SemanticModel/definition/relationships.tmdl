@@ -1,0 +1,94 @@
+relationship AutoDetected_a94f51bd-9748-4c41-a972-f54fb4e9e207
+	fromColumn: FactFinanceDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship AutoDetected_0f0061f4-b940-42f6-bbc6-730c55116b2a
+	fromColumn: FactFinanceDaily.GLAccountKey
+	toColumn: DimGLAccount.GLAccountKey
+
+relationship AutoDetected_c7b5cba5-1619-401a-8dc1-4d6215949a7e
+	fromColumn: FactSupplyChainDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship 5f75a645-d398-4411-bfcd-3fd07f0ad015
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.Date
+	toColumn: LocalDateTable_b6fee2d3-83f4-4881-a1c6-1d8666c26291.Date
+
+relationship 07daccf8-2b8a-4252-817f-8b5e2c64bb43
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DimDate.YearMonth
+	toColumn: LocalDateTable_93e6e5ba-7662-4707-bf71-7d97eabb1f0f.Date
+
+relationship AutoDetected_02db0e79-149c-4844-b3b8-65210f360de8
+	fromColumn: FactFinanceDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_1cf01029-a7ed-438e-a659-ecdaf56adb96
+	fromColumn: FactSupplyChainDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_97b79d4c-38a4-4948-9f22-5503c7304c4a
+	fromColumn: FactFinanceDaily.DepartmentKey
+	toColumn: DimDepartment.DepartmentKey
+
+relationship AutoDetected_a51c5114-5bf7-4b8f-8642-707a9a5949f5
+	fromColumn: FactSupplyChainDaily.ProductCategoryKey
+	toColumn: DimProductCategory.ProductCategoryKey
+
+relationship AutoDetected_d1dab066-f90a-412a-a878-aabd6bcea3bf
+	fromColumn: FactOperationsDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship AutoDetected_0e8113bb-389c-4ab5-a5ca-88a86750106c
+	fromColumn: FactOperationsDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_5561897b-5c01-43c4-a5d3-ac2e47e16ff7
+	fromColumn: FactOperationsDaily.DepartmentKey
+	toColumn: DimDepartment.DepartmentKey
+
+relationship AutoDetected_50168254-1b8d-4b6f-ad28-91d287c7650e
+	fromColumn: FactPatientDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship AutoDetected_1484d255-c775-40dc-b0f6-e31bf030828b
+	fromColumn: FactPatientDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_2b188147-82df-42c3-b12b-8fc42cdf0c84
+	fromColumn: FactPatientDaily.DepartmentKey
+	toColumn: DimDepartment.DepartmentKey
+
+relationship AutoDetected_d2bd03a6-91ef-4488-9e56-cb13011046af
+	fromColumn: FactPatientDaily.PayerKey
+	toColumn: DimPayer.PayerKey
+
+relationship AutoDetected_405bbb25-c482-4ed2-a496-4abdc66c37cc
+	fromColumn: FactQualityDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship AutoDetected_56a41f73-17ef-4b47-b9a2-a15f1782ca9a
+	fromColumn: FactQualityDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_e9a547e0-ad4a-4538-886b-294140904135
+	fromColumn: FactQualityDaily.DepartmentKey
+	toColumn: DimDepartment.DepartmentKey
+
+relationship AutoDetected_df5e1d22-b3fc-4b9d-af50-c9999ec2bd47
+	fromColumn: FactRevenueCycleDaily.FacilityKey
+	toColumn: DimFacility.FacilityKey
+
+relationship AutoDetected_286b160f-3d1b-4d93-a3f0-da96b54b5b1c
+	fromColumn: FactRevenueCycleDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship AutoDetected_5f9ffd73-1782-4849-a86e-2f622e29436c
+	fromColumn: FactRevenueCycleDaily.PayerKey
+	toColumn: DimPayer.PayerKey
+
+relationship AutoDetected_abbba1a3-9e63-4615-9ec1-35f3bff5bf89
+	fromColumn: SecurityUserFacility.FacilityKey
+	toColumn: DimFacility.FacilityKey
+

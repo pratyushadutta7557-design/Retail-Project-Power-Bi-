@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DimFacility","DimGLAccount","FactFinanceDaily","FactSupplyChainDaily","DimDate","DimDepartment","DimPayer","DimProductCategory","FactOperationsDaily","FactPatientDaily","FactQualityDaily","FactRevenueCycleDaily","SecurityUserFacility"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimFacility
+ref table DimGLAccount
+ref table FactFinanceDaily
+ref table FactSupplyChainDaily
+ref table DimDate
+ref table DateTableTemplate_d51f2433-ad38-40a4-9938-f51c596e9d5a
+ref table LocalDateTable_b6fee2d3-83f4-4881-a1c6-1d8666c26291
+ref table LocalDateTable_93e6e5ba-7662-4707-bf71-7d97eabb1f0f
+ref table DimDepartment
+ref table DimPayer
+ref table DimProductCategory
+ref table FactOperationsDaily
+ref table FactPatientDaily
+ref table FactQualityDaily
+ref table FactRevenueCycleDaily
+ref table SecurityUserFacility
+ref table 'Measurs Table'
+ref table LaborComponent
+ref table IncomeBridge
+ref table IncomeStatement
+
+ref cultureInfo en-US
+
